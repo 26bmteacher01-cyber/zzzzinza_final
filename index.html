@@ -1,0 +1,1983 @@
+
+
+
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선·색·재·무 마스터 챌린지</title>
+<style>
+:root{--pink:#ff8fab;--hot:#ff5c8a;--ink:#28315f;--sub:#596080;--good:#2f9e44;--warn:#f08c00;--bad:#e03131;--shadow:0 12px 30px rgba(255,92,138,.18)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;background:radial-gradient(circle at 10% 10%,rgba(255,143,171,.25),transparent 24%),radial-gradient(circle at 90% 15%,rgba(169,222,249,.35),transparent 25%),linear-gradient(135deg,#fff8e8,#fff0f6 55%,#eefaff);color:var(--ink);min-height:100vh}
+header{text-align:center;padding:26px 28px 10px}
+.badge{display:inline-block;background:#fff;border:2px solid var(--pink);color:var(--hot);font-weight:900;border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:var(--shadow)}
+h1{margin:12px 0 6px;font-size:34px;letter-spacing:-1px}
+header p{margin:0 auto;max-width:850px;line-height:1.65;color:var(--sub);font-size:14px}
+.wrap{display:grid;grid-template-columns:390px 1fr;gap:22px;padding:22px 28px 46px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.stage{position:relative!important;top:0!important}}
+.stage,.group,.desc{background:rgba(255,255,255,.92);border:3px solid #fff;border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+.stage{position:sticky;top:18px;align-self:start}
+.stage-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pill{border-radius:999px;background:#fff0f6;color:var(--hot);border:1.5px solid #ffc2d1;padding:5px 10px;font-size:11px;font-weight:900}
+svg{width:100%;height:auto;display:block;border-radius:22px;background:#fffaf2}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 5px 12px rgba(40,49,95,.12)}
+button.accent{background:linear-gradient(135deg,var(--pink),var(--hot))}
+button.ghost{background:#fff;color:var(--ink);border:2px solid #ffd1dc}
+button:disabled{opacity:.45}
+.panel{display:flex;flex-direction:column;gap:15px}
+.group.locked{opacity:.48;pointer-events:none;filter:grayscale(.1)}
+.group h2{margin:0 0 5px;font-size:18px}
+.hint{margin:0 0 12px;font-size:13px;color:var(--sub);line-height:1.55}
+.row{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+label{font-size:13px;font-weight:900;color:var(--ink)}
+select,input[type=text]{width:100%;border:2px solid #ffd1dc;border-radius:16px;padding:10px 11px;font-size:14px;background:#fff;color:var(--ink);outline:none}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin-top:8px}
+@media(max-width:720px){.info-grid,.member-grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:2px solid #ffd1dc;background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#ff8fab,#ff5c8a);color:#fff;border-color:#ff8fab}
+.chip.color{width:32px;height:32px;padding:0;border-radius:50%}
+.chip.color.on{outline:4px solid rgba(255,92,138,.25);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--hot)}
+.notice,.mission{border-radius:18px;padding:13px 14px;line-height:1.65;font-size:13px}
+.notice{background:#eefaff;border:2px solid #a9def9}
+.mission{background:#fff4bf;border:2px solid #ffd43b;margin-top:12px}
+.big-status{margin-top:12px;border-radius:20px;padding:14px;text-align:center;font-weight:900;background:linear-gradient(135deg,#ff8fab,#ff5c8a);color:#fff;box-shadow:0 8px 18px rgba(255,92,138,.22)}
+.big-status b{font-size:28px;display:block;line-height:1.1}
+.heart{font-size:28px;letter-spacing:4px}
+.desc{line-height:1.72;font-size:14px}
+.feedback{margin-top:10px;border-radius:18px;padding:13px;background:#fff8fc;border:2px solid #ffd1dc}
+.good{color:var(--good);font-weight:900}.caution{color:var(--warn);font-weight:900}.bad{color:var(--bad);font-weight:900}
+.scoreGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.scoreItem{background:#fff;border:2px solid #ffd1dc;border-radius:16px;padding:10px;text-align:center;font-weight:900;font-size:12px}
+.scoreItem b{display:block;font-size:19px;color:#ff5c8a}
+.keywordBubble{font-weight:900;fill:#ff5c8a;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.section-title{display:inline-flex;width:max-content;background:#fff;border:2px dashed var(--pink);color:var(--hot);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;box-shadow:var(--shadow);margin-top:4px}
+.capture-page{position:absolute;left:-99999px;top:0;width:1030px;min-height:1456px;background:#fff;padding:28px;color:#28315f}
+.capture-title{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 12px;border-bottom:3px solid #ffd1dc;padding-bottom:10px}
+.capture-title h2{margin:0;font-size:25px}.capture-title p{margin:4px 0 0;font-size:13px}
+.capture-total{min-width:150px;text-align:center;border-radius:20px;background:linear-gradient(135deg,#ff8fab,#ff5c8a);color:#fff;padding:10px 14px;font-weight:900}
+.capture-total b{display:block;font-size:34px;line-height:1}
+.capture-grid{display:grid;grid-template-columns:350px 1fr;gap:14px;align-items:start}
+.capture-card{border:2px solid #ffd1dc;border-radius:18px;padding:11px 12px;margin-bottom:10px;background:#fffdf8}
+.capture-card h3{margin:0 0 6px;font-size:15px}.capture-card p{margin:3px 0;font-size:12px;line-height:1.42}
+.capture-score{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.capture-score div{border:1.5px solid #ffd1dc;border-radius:12px;padding:6px;text-align:center;font-size:11px;background:#fff;font-weight:900}
+.capture-score b{display:block;font-size:17px;color:#ff5c8a}
+.capture-avatar-card{display:flex;justify-content:center;align-items:center;padding:8px}
+
+textarea{
+  width:100%;
+  min-height:76px;
+  resize:vertical;
+  border:2px solid #ffd1dc;
+  border-radius:16px;
+  padding:10px 11px;
+  font-size:13px;
+  line-height:1.55;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  font-family:inherit;
+}
+textarea:focus{border-color:var(--hot);box-shadow:0 0 0 4px rgba(255,92,138,.12)}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){.explain-grid{grid-template-columns:1fr}}
+.tipBox{margin-top:10px;border-radius:18px;padding:12px;background:#eefaff;border:2px solid #a9def9;font-size:13px;line-height:1.6}
+.capture-two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+
+.board-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(40,49,95,.42);
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.board-panel{
+  width:min(980px,96vw);
+  max-height:88vh;
+  overflow:auto;
+  background:#fffdf8;
+  border:4px solid #fff;
+  border-radius:28px;
+  box-shadow:0 18px 44px rgba(40,49,95,.28);
+  padding:22px;
+}
+.board-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.board-head h2{margin:0;font-size:25px}
+.board-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 8px;
+  font-size:14px;
+}
+.board-table th{
+  text-align:left;
+  color:#596080;
+  font-size:12px;
+  padding:4px 10px;
+}
+.board-table td{
+  background:#fff;
+  border-top:2px solid #ffd1dc;
+  border-bottom:2px solid #ffd1dc;
+  padding:10px;
+  font-weight:800;
+}
+.board-table td:first-child{border-left:2px solid #ffd1dc;border-radius:14px 0 0 14px}
+.board-table td:last-child{border-right:2px solid #ffd1dc;border-radius:0 14px 14px 0}
+.rank-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:42px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff8fab,#ff5c8a);
+  color:#fff;
+  padding:5px 10px;
+  font-weight:1000;
+}
+.grade-badge{
+  border-radius:999px;
+  background:#eefaff;
+  border:2px solid #a9def9;
+  color:#28315f;
+  padding:4px 9px;
+  font-weight:1000;
+}
+
+
+.board-detail{
+  margin-top:14px;
+  border:2px solid #ffd1dc;
+  border-radius:20px;
+  background:#fff;
+  padding:14px;
+}
+.detail-grid{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:14px;
+  align-items:start;
+}
+@media(max-width:780px){.detail-grid{grid-template-columns:1fr}}
+.mini-avatar{
+  width:100%;
+  max-width:300px;
+  border-radius:18px;
+  border:2px solid #ffd1dc;
+  background:#fffaf2;
+}
+.detail-card{
+  border:2px solid #ffd1dc;
+  border-radius:16px;
+  padding:11px 12px;
+  background:#fffdf8;
+  margin-bottom:10px;
+}
+.detail-card h3{margin:0 0 6px;font-size:15px}
+.detail-card p{margin:4px 0;font-size:12px;line-height:1.55}
+.view-btn{
+  border-radius:999px;
+  background:#fff0f6;
+  border:2px solid #ffc2d1;
+  color:#ff5c8a;
+  font-weight:1000;
+  padding:6px 10px;
+  cursor:pointer;
+}
+
+
+/* 태블릿 화면 최적화 */
+@media(max-width:1180px){
+  header{padding:14px 16px 6px}
+  h1{font-size:25px;margin:8px 0 4px}
+  header p{font-size:12px;line-height:1.45}
+  .wrap{grid-template-columns:330px 1fr;gap:14px;padding:14px 14px 30px}
+  .stage,.group,.desc{padding:13px;border-radius:22px}
+  .stage{position:relative!important;top:0!important}
+  .actions{gap:6px}
+  button{padding:9px 12px;font-size:12px}
+  .mission,.big-status{padding:10px;font-size:12px}
+  .big-status b{font-size:22px}
+  .row{margin-top:8px}
+}
+@media(max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  .stage{max-width:420px;margin:0 auto}
+}
+.timerBox{margin-top:10px;border-radius:18px;padding:10px 12px;background:#eefaff;border:2px solid #a9def9;font-size:13px;font-weight:900;text-align:center;color:#28315f}
+.timerBox b{font-size:22px;color:#ff5c8a}
+
+
+/* ===== 공개수업 최종 UI: 갤럭시탭 100% 배율 대응 ===== */
+header{padding:16px 18px 8px}
+h1{font-size:28px;margin:8px 0 6px}
+.introText{font-size:15px!important;line-height:1.65!important;color:#28315f}
+.wrap{grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:14px;padding:12px 14px 32px}
+.stage{position:relative!important;top:0!important;padding:12px}
+.stage svg{max-height:330px;width:auto;max-width:100%;margin:0 auto}
+.actions{
+  position:sticky;
+  bottom:8px;
+  z-index:1000;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  background:rgba(255,255,255,.96);
+  border:3px solid #ffd1dc;
+  border-radius:22px;
+  padding:10px;
+  box-shadow:0 10px 24px rgba(40,49,95,.22);
+}
+.bigMissionBtn,.bigTryBtn{width:100%;min-height:56px;font-size:18px!important;padding:15px 18px!important}
+.bigMissionBtn{animation:pulseMission 1.5s infinite}
+@keyframes pulseMission{0%{transform:scale(1)}50%{transform:scale(1.018)}100%{transform:scale(1)}}
+.missionUrgent{font-size:18px!important;font-weight:1000;text-align:center;border:3px solid #ff5c8a;background:#fff0f6;color:#28315f}
+.missionCard h2{font-size:24px}
+.missionNotice{font-size:18px!important;line-height:1.8!important;border:3px solid #a9def9;background:#eefaff}
+.missionTitleBig{font-size:25px;font-weight:1000;color:#ff5c8a;margin-bottom:6px}
+.missionLine{font-size:18px;margin:4px 0}
+.missionWarning{margin-top:10px;border-radius:14px;background:#fff0f6;border:2px solid #ff5c8a;padding:8px;font-weight:1000}
+.timerBox{border:3px solid #ff5c8a!important;background:#fff0f6!important;font-size:15px!important;line-height:1.6}
+.timerBox b{display:block;font-size:28px!important}
+.midScoreHero{text-align:center;border:4px solid #ff5c8a;border-radius:26px;background:linear-gradient(135deg,#fff0f6,#fff8e8);padding:18px 14px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,92,138,.2)}
+.midLabel{font-size:18px;font-weight:1000;color:#28315f}
+.midScore{font-size:56px;font-weight:1000;line-height:1.05;color:#ff5c8a}
+.midGrade{font-size:24px;font-weight:1000;color:#28315f}
+.scoreGrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){
+  .wrap{display:flex;flex-direction:column;padding:10px 10px 104px}
+  .stage{width:100%;max-width:none}
+  .stage svg{max-height:300px}
+  .actions{position:fixed;left:10px;right:10px;bottom:10px}
+  body{padding-bottom:110px}
+  .panel{gap:10px}
+  .group,.desc{padding:12px;border-radius:20px}
+}
+
+
+/* ===== 아바타 + 핵심 버튼 플로팅 고정 ===== */
+@media(min-width:861px){
+  .wrap{
+    grid-template-columns:minmax(310px,360px) minmax(0,1fr)!important;
+    align-items:start;
+  }
+  .stage{
+    position:sticky!important;
+    top:8px!important;
+    align-self:start;
+    max-height:calc(100vh - 16px);
+    overflow:auto;
+    z-index:50;
+  }
+  .stage svg{
+    max-height:330px;
+    width:auto;
+    max-width:100%;
+    margin:0 auto;
+  }
+  .stage .actions{
+    position:sticky;
+    bottom:0;
+    z-index:70;
+    background:rgba(255,255,255,.97);
+    border:3px solid #ffd1dc;
+    border-radius:20px;
+    padding:9px;
+    box-shadow:0 10px 24px rgba(40,49,95,.18);
+  }
+}
+@media(max-width:860px){
+  .wrap{
+    display:block!important;
+    padding-bottom:118px!important;
+  }
+  .stage{
+    position:sticky!important;
+    top:0!important;
+    z-index:100;
+    margin:0 0 12px 0!important;
+    border-radius:0 0 24px 24px!important;
+    max-height:58vh;
+    overflow:auto;
+  }
+  .stage svg{
+    max-height:245px!important;
+    width:auto;
+    max-width:100%;
+    margin:0 auto;
+  }
+  .stage .actions{
+    position:fixed!important;
+    left:8px;
+    right:8px;
+    bottom:8px;
+    z-index:9999;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+    background:rgba(255,255,255,.98);
+    border:3px solid #ff8fab;
+    border-radius:22px;
+    padding:10px;
+    box-shadow:0 12px 28px rgba(40,49,95,.25);
+  }
+  .bigMissionBtn,.bigTryBtn,#missionBtn,#feedbackBtn{
+    min-height:56px!important;
+    font-size:18px!important;
+    padding:14px 16px!important;
+  }
+  body{
+    padding-bottom:112px!important;
+  }
+}
+
+
+.masterLevels{
+  margin:10px auto 4px;
+  max-width:1050px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  padding:10px 14px;
+  border:3px solid #ff8fab;
+  background:#fff0f6;
+  border-radius:999px;
+  color:#28315f;
+  font-size:14px;
+  font-weight:1000;
+  box-shadow:0 8px 18px rgba(255,92,138,.16);
+}
+.masterLevels span{
+  background:#fff;
+  border:1.5px solid #ffd1dc;
+  border-radius:999px;
+  padding:5px 9px;
+}
+.writtenRubric{
+  margin-top:10px;
+  border:3px solid #a9def9;
+  background:#eefaff;
+  border-radius:18px;
+  padding:12px;
+  font-size:13px;
+  line-height:1.65;
+  font-weight:800;
+}
+.writtenRubric b{color:#28315f}
+.midScoreHero{
+  text-align:center;
+  border:4px solid #ff8fab;
+  border-radius:26px;
+  background:linear-gradient(135deg,#fff0f6,#fff8e8);
+  padding:18px 14px;
+  margin-bottom:12px;
+  box-shadow:0 12px 26px rgba(255,92,138,.2);
+}
+.midLabel{font-size:18px;font-weight:1000;color:#28315f}
+.midScore{font-size:56px;font-weight:1000;line-height:1.05;color:#ff5c8a}
+.midGrade{font-size:24px;font-weight:1000;color:#28315f}
+
+
+.finalSubmitBtn{
+  width:100%;
+  min-height:54px;
+  font-size:18px!important;
+  padding:15px 18px!important;
+  background:linear-gradient(135deg,#28315f,#596080)!important;
+}
+.groupInfoNotice{
+  font-size:16px!important;
+  font-weight:1000;
+  border:3px solid #ffd43b;
+  background:#fff4bf;
+  color:#28315f;
+}
+.writtenRubric{
+  font-size:13px;
+}
+
+
+/* ===== 결과 카드 PNG 저장 전용 ===== */
+.resultCaptureCard{
+  position:absolute;
+  left:-99999px;
+  top:0;
+  width:1080px;
+  background:#fffdf8;
+  color:#28315f;
+  padding:32px;
+  border-radius:28px;
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+}
+.resultHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  border-bottom:5px solid #ffd1dc;
+  padding-bottom:16px;
+  margin-bottom:18px;
+}
+.resultHeader h1{
+  margin:10px 0 4px;
+  font-size:34px;
+  letter-spacing:-1px;
+}
+.resultBadge{
+  display:inline-block;
+  background:#fff0f6;
+  border:2px solid #ff8fab;
+  border-radius:999px;
+  padding:7px 14px;
+  color:#ff5c8a;
+  font-weight:1000;
+}
+.resultScoreBox{
+  min-width:240px;
+  text-align:center;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ff8fab,#ff5c8a);
+  color:#fff;
+  padding:18px 20px;
+  font-weight:1000;
+}
+.resultScoreBox .small{font-size:18px}
+.resultScoreBox .score{font-size:64px;line-height:1}
+.resultScoreBox .grade{font-size:25px;margin-top:4px}
+.resultGrid{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  gap:20px;
+  align-items:start;
+}
+.resultAvatarBox{
+  border:4px solid #ffd1dc;
+  border-radius:24px;
+  background:#fff;
+  padding:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.resultInfoCard{
+  border:3px solid #ffd1dc;
+  border-radius:22px;
+  background:#fff;
+  padding:16px 18px;
+  margin-bottom:13px;
+}
+.resultInfoCard h2{
+  margin:0 0 8px;
+  font-size:21px;
+}
+.resultInfoCard p{
+  margin:4px 0;
+  font-size:17px;
+  line-height:1.65;
+}
+.resultReason{
+  margin-top:16px;
+  border:4px solid #a9def9;
+  border-radius:24px;
+  background:#eefaff;
+  padding:18px 20px;
+}
+.resultReason h2{
+  margin:0 0 10px;
+  font-size:22px;
+}
+.resultReason p{
+  margin:7px 0;
+  font-size:17px;
+  line-height:1.65;
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
+
+/* ===== 최종 제출: 결과 카드만 PNG 저장 ===== */
+function safeFileText(s){
+  return String(s||'').replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
+}
+
+function htmlEscape(s){
+  return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function getReasonValue(id){
+  const node=el(id);
+  return node ? node.value.trim() : '';
+}
+
+function validateReasons(){
+  const missing=[];
+  [
+    ['reasonLine','선 전문가 선택 이유'],
+    ['reasonColor','색채 전문가 선택 이유'],
+    ['reasonMaterial','재질 전문가 선택 이유'],
+    ['reasonPattern','무늬 전문가 선택 이유']
+  ].forEach(([id,label])=>{
+    if(!getReasonValue(id)) missing.push(label);
+  });
+  return missing;
+}
+
+function makeResultCard(result, finalData, grade){
+  const card=document.createElement('div');
+  card.className='resultCaptureCard';
+  card.id='resultCaptureCard';
+
+  const avatarClone=el('avatar').cloneNode(true);
+  avatarClone.setAttribute('width','330');
+  avatarClone.setAttribute('height','468');
+  avatarClone.style.width='330px';
+  avatarClone.style.height='auto';
+
+  const imageText=state.targetImages.map(v=>labels.targetImages[v]).join(', ');
+  const bodyText=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  const memberText=state.members.map(m=>`${m.role}: ${m.name||'미입력'}`).join(' / ');
+
+  card.innerHTML=`
+    <div class="resultHeader">
+      <div>
+        <span class="resultBadge">하경쌤과 함께하는 나로 행복해지는 가정수업</span>
+        <h1>선·색·재·무 마스터 챌린지 결과</h1>
+        <p style="margin:0;font-size:18px;font-weight:900;">${htmlEscape(state.classNo)}반 ${htmlEscape(state.teamNo)}조</p>
+      </div>
+      <div class="resultScoreBox">
+        <div class="small">최종 점수</div>
+        <div class="score">${finalData.final}점</div>
+        <div class="grade">${htmlEscape(grade)}</div>
+      </div>
+    </div>
+
+    <div class="resultGrid">
+      <div class="resultAvatarBox" id="resultAvatarSlot"></div>
+      <div>
+        <div class="resultInfoCard">
+          <h2>🎯 오늘의 미션</h2>
+          <p><b>표현 이미지</b> ${htmlEscape(imageText)}</p>
+          <p><b>키 목표</b> ${htmlEscape(labels.heightGoal[state.heightGoal]||'')}</p>
+          <p><b>체형 목표</b> ${htmlEscape(bodyText)}</p>
+        </div>
+        <div class="resultInfoCard">
+          <h2>📊 점수</h2>
+          <p><b>디자인 환산</b> ${finalData.design60}/60 · <b>서술형</b> ${finalData.written.total}/40</p>
+          <p>선 ${finalData.written.line.score}/10 · 색채 ${finalData.written.color.score}/10 · 재질 ${finalData.written.material.score}/10 · 무늬 ${finalData.written.pattern.score}/10</p>
+        </div>
+        <div class="resultInfoCard">
+          <h2>👥 조원</h2>
+          <p>${htmlEscape(memberText)}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resultReason">
+      <h2>✍️ 전문가 선택 이유</h2>
+      <p><b>선 전문가</b> ${htmlEscape(getReasonValue('reasonLine'))}</p>
+      <p><b>색채 전문가</b> ${htmlEscape(getReasonValue('reasonColor'))}</p>
+      <p><b>재질 전문가</b> ${htmlEscape(getReasonValue('reasonMaterial'))}</p>
+      <p><b>무늬 전문가</b> ${htmlEscape(getReasonValue('reasonPattern'))}</p>
+    </div>
+  `;
+
+  card.querySelector('#resultAvatarSlot').appendChild(avatarClone);
+  document.body.appendChild(card);
+  return card;
+}
+
+async function finalSubmitDrive(){
+  const btn=el('finalSubmitBtn');
+  try{
+    if(!state.missionCreated){
+      alert('먼저 랜덤 미션을 생성해 주세요.');
+      return;
+    }
+
+    if(state.tries===0){
+      showFeedback(true);
+    }
+
+    const missing=validateReasons();
+    if(missing.length){
+      alert('전문가 선택 이유를 먼저 작성해 주세요: ' + missing.join(', '));
+      return;
+    }
+
+    if(btn){
+      btn.disabled=true;
+      btn.textContent='PNG 저장 중...';
+    }
+
+    const result=window.latestFeedback || feedback();
+    const finalData=finalMissionScore(result);
+    const grade=teamGrade(finalData.final);
+
+    const card=makeResultCard(result, finalData, grade);
+    await new Promise(r=>setTimeout(r,300));
+
+    const canvas=await html2canvas(card,{
+      backgroundColor:'#fffdf8',
+      scale:1.4,
+      useCORS:true,
+      logging:false
+    });
+
+    const link=document.createElement('a');
+    link.download=`${safeFileText(state.classNo)}반_${safeFileText(state.teamNo)}조_최종결과.png`;
+    link.href=canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    card.remove();
+
+    state.finalSubmitted=true;
+    stopMissionTimer();
+    if(el('feedbackBtn')) el('feedbackBtn').disabled=true;
+    if(btn){
+      btn.disabled=true;
+      btn.textContent='PNG 저장 완료';
+    }
+
+    alert('PNG 저장 완료! 저장된 이미지를 보드에 올리면 됩니다.');
+  }catch(err){
+    console.error(err);
+    alert('PNG 저장 중 오류가 발생했습니다: ' + err.message);
+    const card=document.getElementById('resultCaptureCard');
+    if(card) card.remove();
+    if(btn){
+      btn.disabled=false;
+      btn.textContent='✅ 최종 제출 PNG 저장';
+    }
+  }
+}
+
+// 기존 꼬인 리스너 제거 후 다시 연결
+window.addEventListener('load',()=>{
+  const btn=el('finalSubmitBtn');
+  if(btn){
+    const clean=btn.cloneNode(true);
+    btn.parentNode.replaceChild(clean,btn);
+    clean.addEventListener('click',finalSubmitDrive);
+    clean.textContent='✅ 최종 제출 PNG 저장';
+  }
+});
+
+// 미션 생성 후 버튼 활성화 보장
+const __oldRandomMissionForCardPng = randomMission;
+randomMission=function(){
+  __oldRandomMissionForCardPng();
+  const btn=el('finalSubmitBtn');
+  if(btn && state.missionCreated && !state.finalSubmitted){
+    btn.disabled=false;
+    btn.textContent='✅ 최종 제출 PNG 저장';
+  }
+};
+
+</script>
+</head>
+<body>
+<header>
+<span class="badge">👥 의복 디자인 전문가 모둠 미션</span>
+<h1>🏠 하경쌤과 함께하는 '나로 행복해지는 가정수업'</h1>
+<p class="introText">
+오늘 여러분들은 의복 디자인 전문가가 되어 미션을 수행하게 됩니다.<br>
+가장 높은 점수를 받은 모둠에게 상품이 주어집니다.<br>
+<b>🎯 도전 기회는 단 3번!</b> <b>⏰ 제한시간 15분!</b>
+</p>
+</header>
+
+<div class="masterLevels">
+  <b>🏆 마스터 3단계</b>
+  <span>1단계 🌱 마스터 유망주: 80점 이상</span>
+  <span>2단계 🔥 마스터가 코앞: 90점 이상</span>
+  <span>3단계 👑 마스터: 95점 이상</span>
+</div>
+
+<div class="wrap">
+<aside class="stage">
+<div class="stage-title"><b>🎀 모둠 아바타</b><span class="pill">TEAM MISSION</span></div>
+<svg id="avatar" viewBox="0 0 360 510" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#fff0f6"/></linearGradient>
+<pattern id="p-none" width="1" height="1"></pattern>
+<pattern id="p-dot-small" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.8" fill="var(--pattern-color,#28315f)" opacity=".6"/></pattern>
+<pattern id="p-dot-big" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="6.4" fill="var(--pattern-color,#28315f)" opacity=".65"/></pattern>
+<pattern id="p-check-small" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="var(--pattern-color,#28315f)" opacity=".36"/><rect x="9" y="9" width="9" height="9" fill="var(--pattern-color,#28315f)" opacity=".36"/></pattern>
+<pattern id="p-check-big" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="var(--pattern-color,#28315f)" opacity=".36"/><rect x="18" y="18" width="18" height="18" fill="var(--pattern-color,#28315f)" opacity=".36"/></pattern>
+<pattern id="p-heart-small" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 18 C7 14 5 11 6.5 8.5 C8 6 10.8 7 12 9.2 C13.2 7 16 6 17.5 8.5 C19 11 17 14 12 18Z" fill="var(--pattern-color,#28315f)" opacity=".65"/></pattern>
+<pattern id="p-heart-big" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M21 31 C12 24 9 19 11.5 14.5 C14 10 18.8 12 21 16 C23.2 12 28 10 30.5 14.5 C33 19 30 24 21 31Z" fill="var(--pattern-color,#28315f)" opacity=".68"/></pattern>
+<pattern id="p-flower-small" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="var(--pattern-color,#28315f)" opacity=".68"><circle cx="12" cy="8" r="2.1"/><circle cx="8" cy="12" r="2.1"/><circle cx="16" cy="12" r="2.1"/><circle cx="12" cy="16" r="2.1"/><circle cx="12" cy="12" r="1.5" fill="#fff8e8"/></g></pattern>
+<pattern id="p-flower-big" width="42" height="42" patternUnits="userSpaceOnUse"><g fill="var(--pattern-color,#28315f)" opacity=".72"><circle cx="21" cy="13" r="4"/><circle cx="13" cy="21" r="4"/><circle cx="29" cy="21" r="4"/><circle cx="21" cy="29" r="4"/><circle cx="21" cy="21" r="2.7" fill="#fff8e8"/></g></pattern>
+<pattern id="tex-knit" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5 Q1.75 .5 3.5 3.5 T7 3.5" fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".9"/></pattern>
+<pattern id="tex-denim" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#000" fill-opacity=".05"/><path d="M0 0 L5 5 M-1 4 L1 6 M4 -1 L6 1" stroke="#000" stroke-opacity=".2" stroke-width=".45"/></pattern>
+<pattern id="tex-corduroy" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#000" fill-opacity=".15"/><rect x="6" width="2" height="10" fill="#fff" fill-opacity=".12"/></pattern>
+<linearGradient id="tex-silk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="tex-leather" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+</defs>
+<rect width="360" height="510" fill="url(#bg)"/><circle cx="55" cy="65" r="22" fill="#ffd6c9" opacity=".7"/><circle cx="300" cy="83" r="18" fill="#b8f2e6" opacity=".7"/><circle cx="302" cy="430" r="28" fill="#a9def9" opacity=".45"/>
+<rect id="heightGoalPlate" x="92" y="42" width="176" height="34" rx="17" fill="#fff" opacity=".78"/>
+<text id="nameLabel" x="180" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#28315f">모둠 아바타</text>
+<text id="keywordLeft" class="keywordBubble" x="83" y="118" text-anchor="middle" font-size="18"></text>
+<text id="bodyGoalLeft" class="keywordBubble" x="70" y="160" text-anchor="middle" font-size="13"></text>
+<text id="bodyGoalRight" class="keywordBubble" x="290" y="160" text-anchor="middle" font-size="13"></text>
+<text id="heightGoalText" class="keywordBubble" x="180" y="66" text-anchor="middle" font-size="15"></text>
+<g id="body">
+<rect id="legL" x="158" y="370" width="14" height="86" rx="7" fill="#f4c6a3"/><rect id="legR" x="188" y="370" width="14" height="86" rx="7" fill="#f4c6a3"/>
+<ellipse id="shoeL" cx="165" cy="464" rx="16" ry="7" fill="#47415c"/><ellipse id="shoeR" cx="195" cy="464" rx="16" ry="7" fill="#47415c"/>
+<rect id="armL" x="108" y="181" width="14" height="112" rx="7" fill="#f4c6a3"/><rect id="armR" x="238" y="181" width="14" height="112" rx="7" fill="#f4c6a3"/>
+<rect x="172" y="121" width="16" height="25" fill="#f4c6a3"/><ellipse id="head" cx="180" cy="94" rx="38" ry="42" fill="#f4c6a3"/>
+<path id="hair" d="M142 91 Q149 43 180 42 Q211 43 218 91 Q207 70 180 70 Q153 70 142 91Z" fill="#4a3328"/>
+<circle cx="168" cy="95" r="2.6" fill="#28315f"/><circle cx="192" cy="95" r="2.6" fill="#28315f"/><circle cx="156" cy="105" r="5" fill="#ff8fab" opacity=".35"/><circle cx="204" cy="105" r="5" fill="#ff8fab" opacity=".35"/>
+<path d="M172 110 Q180 116 188 110" stroke="#8a4b59" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g id="garment">
+<g id="topGroup" color="#ffffff"><path id="topMain" d="M145 145 L215 145 L230 255 L130 255 Z" fill="currentColor"/><path id="sleeveL" d="M145 145 L118 178 L134 202 L154 168 Z" fill="currentColor"/><path id="sleeveR" d="M215 145 L242 178 L226 202 L206 168 Z" fill="currentColor"/></g>
+<g id="bottomGroup" color="#ffffff"><path id="bottomL" d="M130 255 L180 255 L174 372 L148 372 Z" fill="currentColor"/><path id="bottomR" d="M180 255 L230 255 L212 372 L186 372 Z" fill="currentColor"/></g>
+<g id="patternTop"><path id="topPat" d="M145 145 L215 145 L230 255 L130 255 Z" fill="url(#p-none)"/><path id="sleeveLPat" d="M145 145 L118 178 L134 202 L154 168 Z" fill="url(#p-none)"/><path id="sleeveRPat" d="M215 145 L242 178 L226 202 L206 168 Z" fill="url(#p-none)"/></g>
+<g id="patternBottom"><path id="bottomLPat" d="M130 255 L180 255 L174 372 L148 372 Z" fill="url(#p-none)"/><path id="bottomRPat" d="M180 255 L230 255 L212 372 L186 372 Z" fill="url(#p-none)"/></g>
+<g id="textureTop"><path id="topTex" d="M145 145 L215 145 L230 255 L130 255 Z" fill="none"/></g>
+<g id="textureBottom"><path id="bottomLTex" d="M130 255 L180 255 L174 372 L148 372 Z" fill="none"/><path id="bottomRTex" d="M180 255 L230 255 L212 372 L186 372 Z" fill="none"/></g>
+<g id="lineTop" stroke="#28315f" fill="none" stroke-linecap="round"></g><g id="lineBottom" stroke="#28315f" fill="none" stroke-linecap="round"></g>
+</g>
+</svg>
+<div class="actions"><button class="accent bigMissionBtn" id="missionBtn">🎲 랜덤 미션 생성</button><button id="feedbackBtn" class="bigTryBtn" disabled>🚀 도전하기 (남은 기회 3회)</button><button class="accent finalSubmitBtn" id="finalSubmitBtn" disabled>✅ 최종 제출 PNG 저장</button></div>
+<div class="notice" style="font-size:14px;font-weight:900;margin-top:10px;border:3px solid #ffd43b;background:#fff4bf;">📌 최종 제출 후 저장된 PNG를 선생님이 안내한 보드에 올려주세요.</div>
+<div id="submitHelpText" class="notice" style="font-size:13px;font-weight:900;margin-top:10px;">✅ 최종 제출 버튼을 누르면 현재 화면이 PNG로 저장됩니다. 저장한 이미지를 보드에 올려주세요.</div>
+<div id="missionBox" class="mission">🎲 아직 랜덤 미션이 생성되지 않았습니다.</div>
+<div id="tryBox" class="big-status">남은 도전 기회<b id="heartBox" class="heart">❤️❤️❤️</b></div><div id="timerBox" class="timerBox">⚠️ 5분 후 1차 자동 도전 · 15분 후 미션 종료 <b id="timerText">15:00</b></div>
+</aside>
+<main class="panel">
+<section class="group"><h2>0. 모둠 정보 👥</h2><p class="hint">한 모둠은 5명입니다. 선·색채·재질·무늬 전문가와 마스터 역할을 정하세요.</p><div class="notice groupInfoNotice">📌 조 정보를 입력하고 왼쪽 <b>랜덤 미션 생성</b> 버튼을 눌러주세요!</div>
+<div class="info-grid"><div class="row"><label>반</label><select id="classNo"><option value="">반 선택</option></select></div><div class="row"><label>모둠</label><select id="teamNo"><option value="">모둠 선택</option></select></div></div>
+<div id="memberArea"></div></section>
+<div class="section-title">🎯 랜덤 아바타 미션</div>
+<section class="group missionCard"><h2>1. 오늘의 미션 카드</h2><p class="hint">버튼을 누르면 표현 이미지, 키 목표, 체형 목표가 랜덤으로 정해집니다.</p><div id="goalNotice" class="notice missionNotice">아직 미션이 생성되지 않았습니다.</div></section>
+<div class="section-title">🎨 전문가 협력 디자인</div>
+<div id="designArea" class="group locked"><h2>2. 선 · 색채 · 재질 · 무늬 선택</h2><p class="hint">각 전문가가 자기 영역을 설명하고, 마스터가 태블릿 조작과 기록을 담당합니다.</p>
+<div class="row"><label>① 선 — 상의</label><div class="chips" data-key="topLine"><button class="chip on" data-v="v">세로선</button><button class="chip" data-v="h">가로선</button><button class="chip" data-v="d">사선</button><button class="chip" data-v="c">곡선</button></div></div>
+<div class="row"><label>상의 선 개수</label><input id="topLineWidth" type="range" min="1" max="7" value="3"></div>
+<div class="row"><label>① 선 — 하의</label><div class="chips" data-key="bottomLine"><button class="chip on" data-v="v">세로선</button><button class="chip" data-v="h">가로선</button><button class="chip" data-v="d">사선</button><button class="chip" data-v="c">곡선</button></div></div>
+<div class="row"><label>하의 선 개수</label><input id="bottomLineWidth" type="range" min="1" max="7" value="3"></div>
+<div class="row"><label>② 색채 — 상의 색</label><div class="chips" data-key="topHue"><button class="chip color on" style="background:#ff6b6b" data-v="#ff6b6b"></button><button class="chip color" style="background:#ff8fab" data-v="#ff8fab"></button><button class="chip color" style="background:#ffd43b" data-v="#ffd43b"></button><button class="chip color" style="background:#69db7c" data-v="#69db7c"></button><button class="chip color" style="background:#74c0fc" data-v="#74c0fc"></button><button class="chip color" style="background:#364fc7" data-v="#364fc7"></button></div></div>
+<div class="row"><label>상의 명도</label><input id="topLightness" type="range" min="-35" max="35" value="0" step="5"></div><div class="row"><label>상의 채도</label><input id="topChroma" type="range" min="25" max="100" value="85" step="5"></div>
+<div class="row"><label>② 색채 — 하의 색</label><div class="chips" data-key="bottomHue"><button class="chip color on" style="background:#ff6b6b" data-v="#ff6b6b"></button><button class="chip color" style="background:#ff8fab" data-v="#ff8fab"></button><button class="chip color" style="background:#ffd43b" data-v="#ffd43b"></button><button class="chip color" style="background:#69db7c" data-v="#69db7c"></button><button class="chip color" style="background:#74c0fc" data-v="#74c0fc"></button><button class="chip color" style="background:#364fc7" data-v="#364fc7"></button></div></div>
+<div class="row"><label>하의 명도</label><input id="bottomLightness" type="range" min="-35" max="35" value="0" step="5"></div><div class="row"><label>하의 채도</label><input id="bottomChroma" type="range" min="25" max="100" value="85" step="5"></div>
+<div class="row"><label>③ 재질 — 상의</label><div class="chips" data-key="topMaterial"><button class="chip on" data-v="cotton">면</button><button class="chip" data-v="denim">데님</button><button class="chip" data-v="knit">니트</button><button class="chip" data-v="silk">실크</button><button class="chip" data-v="chiffon">쉬폰</button><button class="chip" data-v="leather">가죽</button><button class="chip" data-v="corduroy">코듀로이</button></div></div>
+<div class="row"><label>③ 재질 — 하의</label><div class="chips" data-key="bottomMaterial"><button class="chip on" data-v="cotton">면</button><button class="chip" data-v="denim">데님</button><button class="chip" data-v="knit">니트</button><button class="chip" data-v="silk">실크</button><button class="chip" data-v="chiffon">쉬폰</button><button class="chip" data-v="leather">가죽</button><button class="chip" data-v="corduroy">코듀로이</button></div></div>
+<div class="row"><label>④ 무늬 색</label><div class="chips" data-key="patternColor"><button class="chip color on" style="background:#28315f" data-v="#28315f"></button><button class="chip color" style="background:#ffffff" data-v="#ffffff"></button><button class="chip color" style="background:#ff6b6b" data-v="#ff6b6b"></button><button class="chip color" style="background:#ffd43b" data-v="#ffd43b"></button><button class="chip color" style="background:#74c0fc" data-v="#74c0fc"></button><button class="chip color" style="background:#343a40" data-v="#343a40"></button></div></div>
+<div class="row"><label>④ 무늬 — 상의</label><div class="chips" data-key="topPattern"><button class="chip on" data-v="none">없음</button><button class="chip" data-v="dot">도트</button><button class="chip" data-v="check">체크</button><button class="chip" data-v="flower">꽃무늬</button><button class="chip" data-v="heart">하트</button></div></div>
+<div class="row"><label>상의 무늬 크기</label><div class="chips" data-key="topPatternSize"><button class="chip on" data-v="small">작게</button><button class="chip" data-v="big">크게</button></div></div>
+<div class="row"><label>④ 무늬 — 하의</label><div class="chips" data-key="bottomPattern"><button class="chip on" data-v="none">없음</button><button class="chip" data-v="dot">도트</button><button class="chip" data-v="check">체크</button><button class="chip" data-v="flower">꽃무늬</button><button class="chip" data-v="heart">하트</button></div></div>
+<div class="row"><label>하의 무늬 크기</label><div class="chips" data-key="bottomPatternSize"><button class="chip on" data-v="small">작게</button><button class="chip" data-v="big">크게</button></div></div>
+</div>
+
+<section class="group">
+  <h2>3. 전문가 선택 이유 기록 ✍️</h2>
+  <p class="hint">각 전문가가 직접 자신의 선택 이유를 한 줄씩 작성합니다.</p>
+  <div class="writtenRubric">
+    <b>📝 서술형 채점 기준</b><br>
+    <b>10점</b>: 디자인 요소 개념, 미션 목표, 선택 효과를 구체적으로 연결함<br>
+    <b>8점</b>: 디자인 요소 개념과 미션 목표를 연결함<br>
+    <b>5점</b>: 디자인 요소 개념 또는 미션 목표 일부를 반영함<br>
+    <b>0점</b>: 미작성 또는 디자인 요소와 관련 없는 설명
+  </div>
+
+  <div class="explain-grid">
+    <div class="row"><label>선 전문가 선택 이유</label><textarea id="reasonLine" placeholder="예) 키가 커 보이도록 세로선을 선택했다."></textarea></div>
+    <div class="row"><label>색채 전문가 선택 이유</label><textarea id="reasonColor" placeholder="예) 하체가 날씬해 보이도록 하의에 한색을 선택했다."></textarea></div>
+    <div class="row"><label>재질 전문가 선택 이유</label><textarea id="reasonMaterial" placeholder="예) 하체에 시선이 덜 가도록 광택 없는 소재를 선택했다."></textarea></div>
+    <div class="row"><label>무늬 전문가 선택 이유</label><textarea id="reasonPattern" placeholder="예) 상체를 강조하기 위해 상의에 큰 무늬를 선택했다."></textarea></div>
+  </div>
+</section>
+
+<div class="notice" style="font-size:15px;font-weight:900;border:3px solid #ffd43b;background:#fff4bf;">📌 5분 후 자동으로 1차 도전이 진행됩니다. 이때 나온 중간 점수는 선생님 안내에 따라 확인하세요.</div>
+<div id="description" class="desc">✨ 랜덤 미션을 생성하고 도전하기를 눌러 점수를 확인하세요. 80점 이상이면 마스터 1단계 달성!</div>
+</main></div>
+
+<div id="capturePage" class="capture-page"></div>
+<script>
+const state={classNo:'',teamNo:'',members:[{no:'',name:'',role:'선 전문가'},{no:'',name:'',role:'색채 전문가'},{no:'',name:'',role:'재질 전문가'},{no:'',name:'',role:'무늬 전문가'},{no:'',name:'',role:'마스터'}],selfHeight:null,selfBody:null,targetImages:[],heightGoal:null,bodyGoals:[],topLine:'v',bottomLine:'v',topLineWidth:3,bottomLineWidth:3,topLineGap:28,bottomLineGap:28,topHue:'#ff6b6b',bottomHue:'#74c0fc',topLightness:0,bottomLightness:0,topChroma:85,bottomChroma:85,topMaterial:'cotton',bottomMaterial:'cotton',patternColor:'#28315f',topPattern:'none',bottomPattern:'none',topPatternSize:'small',bottomPatternSize:'small',missionCreated:false,tries:0,maxTries:3,startTime:null,successTime:null,timerId:null,timeLimitSec:900,timeLeftSec:900,submitted:false,firstAutoTried:false,missionLocked:false};
+const labels={selfHeight:{tall:'큰 편',normal:'보통',short:'작은 편'},selfBody:{thin:'마른 체형',normal:'보통 체형',round:'통통한 체형',upper:'상체 발달형',lower:'하체 발달형'},targetImages:{comfortable:'편안하고 자연스러운',calmNeat:'단정하고 차분한',gentleCute:'귀엽고 부드러운',activeBright:'활발하고 경쾌한',elegantModern:'우아하고 세련된',uniqueBold:'개성 있고 독특한'},heightGoal:{taller:'커보이게',shorter:'작아 보이게'},bodyGoals:{lowerSlim:'하체가 날씬해 보이게',lowerVolume:'하체가 커 보이게',lowerLong:'하체가 길어 보이게',lowerShort:'하체가 짧아 보이게',upperSlim:'상체가 날씬해 보이게',upperVolume:'상체가 커 보이게',upperLong:'상체가 길어 보이게',upperShort:'상체가 짧아 보이게'},line:{h:'가로선',v:'세로선',d:'사선',c:'곡선'},hue:{'#ff6b6b':'빨강','#ff8fab':'분홍','#ffd43b':'노랑','#69db7c':'초록','#74c0fc':'파랑','#364fc7':'남색'},material:{cotton:'면',denim:'데님',knit:'니트',silk:'실크',chiffon:'쉬폰',leather:'가죽',corduroy:'코듀로이'},pattern:{none:'없음',dot:'도트',check:'체크',flower:'꽃무늬',heart:'하트'},size:{small:'작게',big:'크게'}};
+const el=id=>document.getElementById(id), svg=name=>document.createElementNS('http://www.w3.org/2000/svg',name);
+function initOptions(){for(let i=1;i<=11;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'반';el('classNo').appendChild(o)}for(let i=1;i<=6;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'조';el('teamNo').appendChild(o)}const area=el('memberArea');state.members.forEach((m,i)=>{const div=document.createElement('div');div.className='member-grid';div.innerHTML=`<div><label>역할</label><input type="text" value="${m.role}" readonly></div><div><label>이름</label><input type="text" data-member="${i}" data-field="name" placeholder="이름"></div>`;area.appendChild(div)});area.addEventListener('input',e=>{const idx=e.target.dataset.member,field=e.target.dataset.field;if(idx!==undefined&&field)state.members[+idx][field]=e.target.value.trim();render()})}
+function syncBasics(){state.classNo=el('classNo').value;state.teamNo=el('teamNo').value;}
+function adjustColor(hex,light,chroma){if(hex==='#ffffff'){const v=Math.max(210,Math.min(255,255+light*1.4));const h=Math.round(v).toString(16).padStart(2,'0');return '#'+h+h+h}const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255,gray=(r+g+b)/3,k=chroma/100;r=gray+(r-gray)*k;g=gray+(g-gray)*k;b=gray+(b-gray)*k;const adj=light*2.55;r=Math.max(0,Math.min(255,r+adj));g=Math.max(0,Math.min(255,g+adj));b=Math.max(0,Math.min(255,b+adj));const h=v=>Math.round(v).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(b)}
+function patternId(kind,size){if(kind==='none')return'p-none';if(kind==='dot')return size==='big'?'p-dot-big':'p-dot-small';if(kind==='check')return size==='big'?'p-check-big':'p-check-small';if(kind==='flower')return size==='big'?'p-flower-big':'p-flower-small';if(kind==='heart')return size==='big'?'p-heart-big':'p-heart-small';return'p-none'}
+function applyMaterial(part,mat){const ids=part==='top'?['topTex']:['bottomLTex','bottomRTex'];ids.forEach(id=>el(id).setAttribute('fill','none'));if(mat==='knit')ids.forEach(id=>el(id).setAttribute('fill','url(#tex-knit)'));if(mat==='denim')ids.forEach(id=>el(id).setAttribute('fill','url(#tex-denim)'));if(mat==='corduroy')ids.forEach(id=>el(id).setAttribute('fill','url(#tex-corduroy)'));if(mat==='silk'||mat==='chiffon')ids.forEach(id=>el(id).setAttribute('fill','url(#tex-silk)'));if(mat==='leather')ids.forEach(id=>el(id).setAttribute('fill','url(#tex-leather)'))}
+function setPath(id,d){el(id).setAttribute('d',d)}
+function drawLines(){
+  el('lineTop').innerHTML='';el('lineBottom').innerHTML='';
+  const add=(layer,d)=>{const p=svg('path');p.setAttribute('d',d);p.setAttribute('stroke-width',2.2);layer.appendChild(p)};
+  const drawSet=(layer,kind,part,count)=>{
+    const y1=part==='top'?150:260, y2=part==='top'?250:370, x1=part==='top'?135:145, x2=part==='top'?225:215;
+    count=Math.max(1,Math.min(7,Number(count)||3));
+    if(kind==='h'){const step=(y2-y1)/(count+1);for(let i=1;i<=count;i++){const y=y1+step*i;add(layer,`M${x1} ${y} L${x2} ${y}`)}}
+    if(kind==='v'){const step=(x2-x1)/(count+1);for(let i=1;i<=count;i++){const x=x1+step*i;add(layer,`M${x} ${y1} L${x} ${y2}`)}}
+    if(kind==='d'){const step=(x2-x1)/(count+1);for(let i=1;i<=count;i++){const x=x1+step*i-20;add(layer,`M${x} ${y1+5} L${x+45} ${y2-5}`)}}
+    if(kind==='c'){const step=(y2-y1)/(count+1);for(let i=1;i<=count;i++){const y=y1+step*i;add(layer,`M${x1} ${y} Q180 ${y+22} ${x2} ${y}`)}}
+  };
+  drawSet(el('lineTop'),state.topLine,'top',state.topLineWidth);
+  drawSet(el('lineBottom'),state.bottomLine,'bottom',state.bottomLineWidth);
+}function render(){syncBasics();el('nameLabel').textContent=state.classNo&&state.teamNo?`${state.classNo}반 ${state.teamNo}조`:'모둠 아바타';const img=state.targetImages.map(v=>labels.targetImages[v]),body=state.bodyGoals.map(v=>labels.bodyGoals[v]);el('keywordLeft').textContent=img[0]||'';el('bodyGoalLeft').textContent=body[0]||'';el('bodyGoalRight').textContent=body[1]||'';el('heightGoalText').textContent=state.heightGoal?`키: ${labels.heightGoal[state.heightGoal]}`:'';let topW=1,bottomW=1,legH=86;if(state.selfHeight==='tall')legH=98;if(state.selfHeight==='short')legH=76;if(state.selfBody==='thin'){topW=.9;bottomW=.9}if(state.selfBody==='round'){topW=1.12;bottomW=1.12}if(state.selfBody==='upper')topW=1.22;if(state.selfBody==='lower')bottomW=1.25;const cx=180,shoulderL=cx-35*topW,shoulderR=cx+35*topW,topL=cx-50*topW,topR=cx+50*topW;const topD=`M${shoulderL} 145 L${shoulderR} 145 L${topR} 255 L${topL} 255 Z`,sLD=`M${shoulderL} 145 L${cx-62*topW} 178 L${cx-46*topW} 202 L${cx-26*topW} 168 Z`,sRD=`M${shoulderR} 145 L${cx+62*topW} 178 L${cx+46*topW} 202 L${cx+26*topW} 168 Z`;const bL=cx-50*bottomW,bR=cx+50*bottomW,hL=cx-30*bottomW,hR=cx+30*bottomW,bottomLD=`M${bL} 255 L180 255 L174 372 L${hL} 372 Z`,bottomRD=`M180 255 L${bR} 255 L${hR} 372 L186 372 Z`;[['topMain',topD],['sleeveL',sLD],['sleeveR',sRD],['topPat',topD],['sleeveLPat',sLD],['sleeveRPat',sRD],['topTex',topD],['bottomL',bottomLD],['bottomR',bottomRD],['bottomLPat',bottomLD],['bottomRPat',bottomRD],['bottomLTex',bottomLD],['bottomRTex',bottomRD]].forEach(x=>setPath(x[0],x[1]));el('topGroup').setAttribute('color',adjustColor(state.topHue,state.topLightness,state.topChroma));el('bottomGroup').setAttribute('color',adjustColor(state.bottomHue,state.bottomLightness,state.bottomChroma));document.documentElement.style.setProperty('--pattern-color',state.patternColor);['topPat','sleeveLPat','sleeveRPat'].forEach(id=>el(id).setAttribute('fill',`url(#${patternId(state.topPattern,state.topPatternSize)})`));['bottomLPat','bottomRPat'].forEach(id=>el(id).setAttribute('fill',`url(#${patternId(state.bottomPattern,state.bottomPatternSize)})`));applyMaterial('top',state.topMaterial);applyMaterial('bottom',state.bottomMaterial);drawLines();el('legL').setAttribute('height',legH);el('legR').setAttribute('height',legH);el('shoeL').setAttribute('cy',370+legH+8);el('shoeR').setAttribute('cy',370+legH+8)}
+function validateTeam(){
+  syncBasics();
+  const m=[];
+  if(!state.classNo)m.push('반');
+  if(!state.teamNo)m.push('모둠');
+  state.members.forEach((x,i)=>{if(!x.name)m.push(`${i+1}번 조원 이름`)});
+  return m;
+}
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function randomMission(){if(state.missionLocked){alert('랜덤 미션은 한 번만 생성할 수 있습니다.');return;}
+  const miss=validateTeam();
+  if(miss.length){alert('모둠 정보를 입력해 주세요: '+miss.join(', '));return}
+  const imageKeys=['comfortable','calmNeat','gentleCute','activeBright','elegantModern','uniqueBold'],heightKeys=['taller','shorter'];
+  const lowerKeys=['lowerSlim','lowerVolume','lowerLong','lowerShort'];
+  const upperKeys=['upperSlim','upperVolume','upperLong','upperShort'];
+  state.selfHeight=rand(['tall','normal','short']);
+  state.selfBody=rand(['thin','normal','round','upper','lower']);
+  state.targetImages=[rand(imageKeys)];
+  state.heightGoal=rand(heightKeys);
+  state.bodyGoals=[rand(lowerKeys),rand(upperKeys)];
+  state.missionCreated=true;state.missionLocked=true;if(el('missionBtn')){el('missionBtn').disabled=true;el('missionBtn').textContent='미션 생성 완료';}
+  state.tries=0;
+  state.startTime=Date.now();
+  state.successTime=null;
+  state.submitted=false;
+  state.firstAutoTried=false;
+  startMissionTimer();
+  el('designArea').classList.remove('locked');
+  el('feedbackBtn').disabled=false;if(el('finalSubmitBtn')){el('finalSubmitBtn').disabled=false;el('finalSubmitBtn').textContent='✅ 최종 제출 PNG 저장';}
+  updateTryBox();
+  const imgs=state.targetImages.map(v=>labels.targetImages[v]).join(', '),bodies=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  el('missionBox').innerHTML=`<b>🎲 랜덤 미션 생성 완료!</b><br>${state.classNo}반 ${state.teamNo}조<br>이미지 <b>${imgs}</b> / 키 <b>${labels.heightGoal[state.heightGoal]}</b> / 체형 <b>${bodies}</b>`;
+  el('goalNotice').innerHTML=`<div class="missionTitleBig">오늘의 미션</div>
+  <div class="missionLine">표현 이미지: <b>${imgs}</b></div>
+  <div class="missionLine">키 목표: <b>${labels.heightGoal[state.heightGoal]}</b></div>
+  <div class="missionLine">체형 목표: <b>${bodies}</b></div>
+  <div class="missionWarning">⚠️ 5분 후 1차 자동 도전 · 15분 후 자동 종료</div>`;
+  render();
+}
+
+function formatTime(sec){sec=Math.max(0,Number(sec)||0);const m=String(Math.floor(sec/60)).padStart(2,'0');const s=String(sec%60).padStart(2,'0');return `${m}:${s}`}
+function updateTimerText(){if(el('timerText'))el('timerText').textContent=formatTime(state.timeLeftSec)}
+function stopMissionTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null}}
+function startMissionTimer(){
+  stopMissionTimer();
+  state.timeLeftSec=state.timeLimitSec||900;
+  state.firstAutoTried=false;
+  updateTimerText();
+  state.timerId=setInterval(()=>{
+    state.timeLeftSec--;
+    updateTimerText();
+
+    // 5분 경과: 아직 한 번도 도전하지 않았으면 1차 자동 도전
+    if(state.timeLeftSec<=600 && !state.firstAutoTried && state.tries===0){
+      state.firstAutoTried=true;
+      alert('⏱ 5분이 지났습니다. 중간 점수 확인을 위해 1차 자동 도전이 진행됩니다.');
+      showFeedback(true);
+    }
+
+    // 15분 종료: 시간이 끝났음을 알리고 더 이상 도전 불가
+    if(state.timeLeftSec<=0){
+      stopMissionTimer();
+      alert('⏰ 15분 미션 시간이 끝났습니다. 현재 점수를 중간 점수로 확인합니다.');
+      if(state.missionCreated && state.tries===0){
+        showFeedback(true);
+      }
+      if(el('feedbackBtn')) el('feedbackBtn').disabled=true;
+    }
+  },1000);
+}
+
+function updateTryBox(){
+  const left=Math.max(0,state.maxTries-state.tries);
+  el('heartBox').textContent='❤️'.repeat(left)+'🤍'.repeat(state.maxTries-left);
+  if(el('feedbackBtn')) el('feedbackBtn').textContent=`🚀 도전하기 (남은 기회 ${left}회)`;
+}
+function colorType(hex){if(['#ff6b6b','#ff8fab','#ffd43b'].includes(hex))return'warm';if(['#69db7c','#74c0fc','#364fc7','#343a40'].includes(hex))return'cool';return'neutral'}
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function isHighChroma(chroma){return chroma>=80}
+function hasLine(k){return state.topLine===k||state.bottomLine===k}function hasBigPattern(){return(state.topPattern!=='none'&&state.topPatternSize==='big')||(state.bottomPattern!=='none'&&state.bottomPatternSize==='big')}function topHasLargePattern(){return state.topPattern!=='none'&&state.topPatternSize==='big'}function bottomHasLargePattern(){return state.bottomPattern!=='none'&&state.bottomPatternSize==='big'}
+
+function isLowLight(v){return v<=-10}
+function isHighLight(v){return v>=10}
+function isHighChroma(chroma){return chroma>=80}
+function isLowChroma(chroma){return chroma<=50}
+function isSoftMaterial(mat){return ['cotton','silk','chiffon'].includes(mat)}
+function isStiffMaterial(mat){return ['leather','corduroy','denim'].includes(mat)}
+function hasCheck(){return state.topPattern==='check'||state.bottomPattern==='check'}
+function hasDot(){return state.topPattern==='dot'||state.bottomPattern==='dot'}
+function hasHeartFlower(){return ['heart','flower'].includes(state.topPattern)||['heart','flower'].includes(state.bottomPattern)}
+
+function feedback(){
+  const groups={line:[],color:[],material:[],pattern:[]};
+  const scores={line:18,color:18,material:18,pattern:18};
+  const add=(g,l,m,d=0)=>{groups[g].push({level:l,msg:m,delta:d});scores[g]=clamp(scores[g]+d,0,25)};
+
+  const img=state.targetImages[0];
+  const lower=state.bodyGoals.find(x=>x.startsWith('lower'));
+  const upper=state.bodyGoals.find(x=>x.startsWith('upper'));
+
+  const sameColor=state.topHue===state.bottomHue;
+  const diffColor=state.topHue!==state.bottomHue;
+  const topCool=colorType(state.topHue)==='cool';
+  const bottomCool=colorType(state.bottomHue)==='cool';
+  const topWarm=colorType(state.topHue)==='warm';
+  const bottomWarm=colorType(state.bottomHue)==='warm';
+
+  const topDark=isLowLight(state.topLightness)||state.topHue==='#343a40'||state.topHue==='#364fc7';
+  const bottomDark=isLowLight(state.bottomLightness)||state.bottomHue==='#343a40'||state.bottomHue==='#364fc7';
+  const topBright=isHighLight(state.topLightness)||['#ffffff','#ffd43b','#ff8fab'].includes(state.topHue);
+  const bottomBright=isHighLight(state.bottomLightness)||['#ffffff','#ffd43b','#ff8fab'].includes(state.bottomHue);
+
+  const topShiny=['silk','leather'].includes(state.topMaterial);
+  const bottomShiny=['silk','leather'].includes(state.bottomMaterial);
+  const topStiff=isStiffMaterial(state.topMaterial);
+  const bottomStiff=isStiffMaterial(state.bottomMaterial);
+  const topSoft=isSoftMaterial(state.topMaterial);
+  const bottomSoft=isSoftMaterial(state.bottomMaterial);
+
+  const topBig=topHasLargePattern();
+  const bottomBig=bottomHasLargePattern();
+  const topSmall=state.topPattern==='none'||state.topPatternSize==='small';
+  const bottomSmall=state.bottomPattern==='none'||state.bottomPatternSize==='small';
+
+  // 선: PPT 교과서 개념
+  if(hasLine('v')) add('line','good','세로선은 폭이 좁고 길이가 길어 보이는 느낌을 줍니다.',1);
+  if(hasLine('h')) add('line','good','가로선은 안정적이고 편안하지만 폭이 넓어 보일 수 있습니다.',1);
+  if(hasLine('d')) add('line','good','사선은 운동감과 활동적인 느낌을 줍니다.',1);
+  if(hasLine('c')) add('line','good','곡선은 귀엽고 우아하며 부드러운 이미지를 줍니다.',1);
+
+  // 키 목표
+  if(state.heightGoal==='taller'){
+    (state.topLine==='v'||state.bottomLine==='v')
+      ? add('line','good','키 목표 적합: 세로선을 사용하여 길어 보이는 효과를 살렸습니다.',4)
+      : add('line','bad','커 보이게 하려면 선의 방향을 다시 생각해 보세요.',-4);
+    sameColor
+      ? add('color','good','키 목표 적합: 상·하의를 유사한 색으로 연결했습니다.',4)
+      : add('color','caution','상·하의 색이 나뉘면 시선이 끊겨 커 보이는 효과가 약해질 수 있습니다.',-2);
+    if(topBright||bottomBright) add('color','good','키 목표 보조: 밝은색은 가볍고 확대되어 보이는 느낌을 줄 수 있습니다.',2);
+    if(topSoft||bottomSoft) add('material','good','키 목표 보조: 단순하고 두드러지지 않는 재질은 전체 흐름을 방해하지 않습니다.',2);
+  }
+  if(state.heightGoal==='shorter'){
+    !hasLine('v')
+      ? add('line','good','키 목표 적합: 세로선을 피해서 길어 보이는 효과를 줄였습니다.',4)
+      : add('line','caution','세로선은 길어 보이는 효과가 있어 아담해 보이는 목표와 충돌할 수 있습니다.',-4);
+    diffColor
+      ? add('color','good','키 목표 적합: 상·하의를 다른 색으로 배색하여 시선을 분할했습니다.',4)
+      : add('color','caution','상·하의 색이 같으면 길어 보일 수 있습니다.',-2);
+    if(topDark||bottomDark) add('color','good','키 목표 보조: 짙은 색은 무게감 있고 축소되어 보이는 느낌을 줄 수 있습니다.',2);
+    if(topStiff||bottomStiff) add('material','good','키 목표 보조: 형태감 있는 재질은 시선을 끌어 아담한 느낌을 만들 수 있습니다.',2);
+  }
+
+  // 하체 목표
+  if(lower==='lowerSlim'){
+    (bottomCool||bottomDark)
+      ? add('color','good','하체 목표 적합: 하의에 수축색 또는 어두운 색을 사용했습니다.',4)
+      : add('color','bad','하체가 날씬해 보이려면 하의 색채의 수축 효과를 다시 생각해 보세요.',-4);
+    (!bottomShiny && !bottomStiff)
+      ? add('material','good','하체 목표 적합: 하의에 과하게 두드러지지 않는 재질을 사용했습니다.',4)
+      : add('material','bad','하체가 날씬해 보이려면 재질의 광택·두께감·형태감을 다시 점검해 보세요.',-4);
+    if(bottomBig) add('pattern','bad','하의 큰 무늬는 하체를 강조할 수 있습니다.',-3);
+  }
+  if(lower==='lowerVolume'){
+    (bottomWarm||bottomBright)
+      ? add('color','good','하체 목표 적합: 하의에 팽창색 또는 밝은 색을 사용했습니다.',4)
+      : add('color','caution','하체를 강조하려면 색채의 팽창 효과를 떠올려 보세요.',-3);
+    bottomBig
+      ? add('pattern','good','하체 목표 적합: 하의에 큰 무늬를 사용해 하체를 강조했습니다.',4)
+      : add('pattern','caution','하체를 강조하려면 무늬의 크기를 다시 생각해 보세요.',-3);
+    if(bottomStiff||bottomShiny) add('material','good','하체 목표 보조: 두껍거나 뻣뻣하고 광택 있는 재질은 부피감을 줄 수 있습니다.',2);
+  }
+  if(lower==='lowerLong'){
+    state.bottomLine==='v'
+      ? add('line','good','하체 목표 적합: 하의 세로선은 다리를 길어 보이게 합니다.',4)
+      : add('line','bad','하체 길이감을 표현하는 선의 방향을 다시 생각해 보세요.',-4);
+    sameColor
+      ? add('color','good','하체 목표 적합: 상·하의 색을 연결해 길이감을 살렸습니다.',4)
+      : add('color','caution','상·하의 색이 나뉘면 하체 길이감이 약해질 수 있습니다.',-2);
+  }
+  if(lower==='lowerShort'){
+    state.bottomLine==='h'
+      ? add('line','good','하체 목표 적합: 하의 가로선은 길이감을 줄여 보이게 합니다.',4)
+      : add('line','caution','하체가 짧아 보이게 하려면 선의 방향을 다시 떠올려 보세요.',-3);
+    diffColor
+      ? add('color','good','하체 목표 적합: 상·하의 색을 나누어 길이감이 덜 이어집니다.',4)
+      : add('color','caution','상·하의 색이 같으면 하체가 길어 보일 수 있습니다.',-2);
+  }
+
+  // 상체 목표
+  if(upper==='upperSlim'){
+    (topCool||topDark)
+      ? add('color','good','상체 목표 적합: 상의에 수축색 또는 어두운 색을 사용했습니다.',4)
+      : add('color','bad','상체가 날씬해 보이려면 상의 색채의 수축 효과를 다시 생각해 보세요.',-4);
+    (!topShiny && !topStiff)
+      ? add('material','good','상체 목표 적합: 상의에 과하게 두드러지지 않는 재질을 사용했습니다.',4)
+      : add('material','bad','상체가 날씬해 보이려면 재질의 광택·두께감·형태감을 다시 점검해 보세요.',-4);
+    if(topBig) add('pattern','bad','상의 큰 무늬는 상체를 강조할 수 있습니다.',-3);
+  }
+  if(upper==='upperVolume'){
+    (topWarm||topBright)
+      ? add('color','good','상체 목표 적합: 상의에 팽창색 또는 밝은 색을 사용했습니다.',4)
+      : add('color','caution','상체를 강조하려면 색채의 팽창 효과를 떠올려 보세요.',-3);
+    topBig
+      ? add('pattern','good','상체 목표 적합: 상의에 큰 무늬를 사용해 상체를 강조했습니다.',4)
+      : add('pattern','caution','상체를 강조하려면 무늬의 크기를 다시 생각해 보세요.',-3);
+    if(topStiff||topShiny) add('material','good','상체 목표 보조: 두껍거나 뻣뻣하고 광택 있는 재질은 부피감을 줄 수 있습니다.',2);
+  }
+  if(upper==='upperLong'){
+    state.topLine==='v'
+      ? add('line','good','상체 목표 적합: 상의 세로선은 상체를 길어 보이게 합니다.',4)
+      : add('line','bad','상체 길이감을 표현하는 선의 방향을 다시 생각해 보세요.',-4);
+    topSmall
+      ? add('pattern','good','상체 목표 적합: 작은 무늬는 시선을 덜 끊어 길어 보이는 데 도움이 됩니다.',4)
+      : add('pattern','caution','상의 큰 무늬는 상체 길이감을 줄일 수 있습니다.',-3);
+  }
+  if(upper==='upperShort'){
+    state.topLine==='h'
+      ? add('line','good','상체 목표 적합: 상의 가로선은 상체 길이감을 줄여 보이게 합니다.',4)
+      : add('line','caution','상체가 짧아 보이게 하려면 선의 방향을 다시 떠올려 보세요.',-3);
+    topBig
+      ? add('pattern','good','상체 목표 적합: 상의 큰 무늬는 상체에 시선을 집중시킬 수 있습니다.',4)
+      : add('pattern','caution','상체가 짧아 보이게 하려면 무늬의 크기를 다시 생각해 보세요.',-3);
+  }
+
+  // 이미지 목표: PPT 개념 반영
+  if(img==='activeBright'){
+    if(hasLine('d')) add('line','good','이미지 적합: 사선은 활동적인 느낌과 잘 어울립니다.',2);
+    if(topWarm||bottomWarm||isHighChroma(state.topChroma)||isHighChroma(state.bottomChroma)) add('color','good','이미지 적합: 난색이나 높은 채도는 활발한 느낌을 줍니다.',2);
+    else add('color','caution','활발하고 경쾌한 이미지는 색채의 선명함을 다시 생각해 보세요.',-2);
+  }
+  if(img==='gentleCute'){
+    if(hasLine('c')) add('line','good','이미지 적합: 곡선은 귀엽고 부드러운 느낌과 잘 어울립니다.',2);
+    if(hasDot()||hasHeartFlower()) add('pattern','good','이미지 적합: 점무늬나 사랑스러운 무늬는 귀여운 느낌을 줍니다.',2);
+    else add('pattern','caution','귀엽고 부드러운 이미지는 무늬 종류를 다시 생각해 보세요.',-2);
+  }
+  if(img==='calmNeat'){
+    if(topCool||bottomCool||isLowChroma(state.topChroma)||isLowChroma(state.bottomChroma)) add('color','good','이미지 적합: 한색이나 낮은 채도는 차분한 느낌을 줍니다.',2);
+    if(hasCheck()) add('pattern','good','이미지 적합: 체크무늬는 단정하고 세련된 이미지를 나타낼 수 있습니다.',2);
+    if(topWarm||bottomWarm) add('color','caution','단정하고 차분한 이미지는 난색보다 한색·저채도와 잘 어울립니다.',-2);
+  }
+  if(img==='comfortable'){
+    if(isLowChroma(state.topChroma)||isLowChroma(state.bottomChroma)) add('color','good','이미지 적합: 낮은 채도는 편안하고 자연스러운 느낌을 줍니다.',2);
+    if(state.topMaterial==='cotton'||state.bottomMaterial==='cotton') add('material','good','이미지 적합: 면은 자연스럽고 편안한 느낌과 잘 어울립니다.',2);
+    if(isHighChroma(state.topChroma)&&isHighChroma(state.bottomChroma)) add('color','caution','편안하고 자연스러운 이미지는 너무 높은 채도와 거리가 있을 수 있습니다.',-2);
+  }
+  if(img==='elegantModern'){
+    if(state.topMaterial==='silk'||state.bottomMaterial==='silk') add('material','good','이미지 적합: 얇고 부드러운 광택 재질은 우아한 느낌을 줄 수 있습니다.',2);
+    if(hasCheck()||isLowChroma(state.topChroma)||isLowChroma(state.bottomChroma)) add('color','good','이미지 적합: 정돈된 무늬나 낮은 채도는 세련된 느낌을 줄 수 있습니다.',2);
+  }
+  if(img==='uniqueBold'){
+    if(state.topMaterial!==state.bottomMaterial) add('material','good','이미지 적합: 대비되는 재질은 개성 있는 느낌을 줄 수 있습니다.',2);
+    if(hasBigPattern()) add('pattern','good','이미지 적합: 큰 무늬는 강렬하고 대담한 느낌을 줍니다.',2);
+    else add('pattern','caution','개성 있고 독특한 이미지는 큰 무늬나 대비 요소를 활용하면 좋습니다.',-2);
+  }
+
+  
+  // 선 개수 효과: 5개 이상이면 반복선 효과가 생김
+  if(Number(state.topLineWidth)>=5){
+    if(state.topLine==='h') add('line','good','선 개수 효과: 상의에 가는 가로선이 반복되어 시선이 위아래로 분산됩니다.',2);
+    if(state.topLine==='v') add('line','good','선 개수 효과: 상의에 가는 세로선이 반복되어 시선이 좌우로 분산될 수 있습니다.',2);
+  }
+  if(Number(state.bottomLineWidth)>=5){
+    if(state.bottomLine==='h') add('line','good','선 개수 효과: 하의에 가는 가로선이 반복되어 시선이 위아래로 분산됩니다.',2);
+    if(state.bottomLine==='v') add('line','good','선 개수 효과: 하의에 가는 세로선이 반복되어 시선이 좌우로 분산될 수 있습니다.',2);
+  }
+
+  const total=scores.line+scores.color+scores.material+scores.pattern;
+  return{groups,scores,total}
+}
+
+function scoreReasonText(text, area){
+  const t=(text||'').trim();
+  const compact=t.replace(/\s/g,'');
+  if(!compact || compact.length<7) return {score:0, label:'미작성 또는 설명 부족'};
+
+  const preferenceWords=['예뻐서','좋아서','그냥','마음에','귀여워서','멋있어서'];
+  const hasPreferenceOnly=preferenceWords.some(w=>t.includes(w)) && compact.length<18;
+
+  const commonGoal=['커','작','길','짧','날씬','강조','부각','차분','활발','경쾌','부드','귀엽','세련','자연','편안','우아','개성'];
+  const conceptMap={
+    line:['세로선','가로선','사선','곡선','선','방향','길어','넓어','운동감','활동','부드'],
+    color:['난색','한색','명도','채도','수축','팽창','밝','어두','차분','선명','색'],
+    material:['재질','소재','광택','두껍','뻣뻣','부드','형태감','부피감','면','데님','니트','실크','쉬폰','가죽','코듀로이'],
+    pattern:['무늬','큰 무늬','작은 무늬','체크','도트','점무늬','꽃','하트','크기','시선','강조','축소']
+  };
+  const effectWords=['때문','효과','느낌','보이','표현','위해','도움','어울','선택','사용'];
+  const hasConcept=(conceptMap[area]||[]).some(w=>t.includes(w));
+  const hasGoal=commonGoal.some(w=>t.includes(w));
+  const hasEffect=effectWords.some(w=>t.includes(w));
+
+  if(hasPreferenceOnly) return {score:0, label:'디자인 요소와 관련 부족'};
+  if(hasConcept && hasGoal && hasEffect && compact.length>=24) return {score:10, label:'개념·목표·효과를 구체적으로 연결'};
+  if(hasConcept && hasGoal && hasEffect) return {score:8, label:'개념과 목표를 연결'};
+  if(hasConcept || hasGoal) return {score:5, label:'개념 또는 목표 일부 반영'};
+  return {score:0, label:'디자인 요소와 관련 부족'};
+}
+
+function writtenScores(){
+  const line=scoreReasonText(el('reasonLine')?.value,'line');
+  const color=scoreReasonText(el('reasonColor')?.value,'color');
+  const material=scoreReasonText(el('reasonMaterial')?.value,'material');
+  const pattern=scoreReasonText(el('reasonPattern')?.value,'pattern');
+  const total=line.score+color.score+material.score+pattern.score;
+  return {line,color,material,pattern,total};
+}
+
+function finalMissionScore(result){
+  const written=writtenScores();
+  const design60=Math.round(result.total*0.6);
+  const final=design60+written.total;
+  return {design60,written,final};
+}
+
+function writtenScoreHtml(w){
+  return `<div class="scoreGrid">
+    <div class="scoreItem">선 설명<b>${w.line.score}</b>/10</div>
+    <div class="scoreItem">색채 설명<b>${w.color.score}</b>/10</div>
+    <div class="scoreItem">재질 설명<b>${w.material.score}</b>/10</div>
+    <div class="scoreItem">무늬 설명<b>${w.pattern.score}</b>/10</div>
+    <div class="scoreItem">서술형<b>${w.total}</b>/40</div>
+  </div>
+  `;
+}
+
+function showFeedback(forced=false){
+  if(!state.missionCreated){
+    alert('먼저 랜덤 미션을 생성해 주세요.');
+    return;
+  }
+  if(state.tries>=state.maxTries){
+    alert('도전 기회를 모두 사용했습니다.');
+    return;
+  }
+
+  state.tries++;
+  updateTryBox();
+
+  let result;
+  try{
+    result=feedback();
+    window.latestFeedback=result;if(el('finalSubmitBtn')) el('finalSubmitBtn').disabled=false;
+  }catch(err){
+    console.error(err);
+    alert('채점 중 오류가 발생했습니다: '+err.message);
+    return;
+  }
+
+  const sectionNames={line:'① 선',color:'② 색채',material:'③ 재질',pattern:'④ 무늬'};
+  let html='<h3>💌 모둠 미션 피드백</h3>';
+  const finalData=finalMissionScore(result);
+  const grade=teamGrade(finalData.final);
+  html+=`<div class="midScoreHero">
+    <div class="midLabel">📍 중간 점수</div>
+    <div class="midScore">${finalData.final}점</div>
+    <div class="midGrade">${grade}</div>
+  </div>`;
+  html+=`<div class="scoreGrid">
+    <div class="scoreItem">디자인 환산<b>${finalData.design60}</b>/60</div>
+    <div class="scoreItem">서술형<b>${finalData.written.total}</b>/40</div>
+    <div class="scoreItem">도전<b>${state.tries}</b>/3</div>
+  </div>`;
+  html+=`<div class="feedback"><b>안내</b><br>현재 점수는 수업 중간 확인용 점수입니다. 남은 시간 동안 수정 후 다시 도전할 수 있습니다.</div>`;html+=writtenScoreHtml(finalData.written);
+
+  Object.keys(sectionNames).forEach(k=>{
+    html+=`<div class="feedback"><b>${sectionNames[k]}</b><br>`;
+    const issues=(result.groups[k]||[]).filter(x=>x.level!=='good');
+    if(!issues.length){
+      html+='<span class="good">✓ 점검할 부분이 적습니다.</span>';
+    }else{
+      issues.slice(0,3).forEach(x=>{
+        const cls=x.level==='bad'?'bad':'caution';
+        const mark=x.level==='bad'?'✕ 수정 필요':'△ 점검';
+        const msg=(typeof expertHint==='function') ? expertHint(k,x.msg,state.tries) : x.msg;
+        html+=`<div><span class="${cls}">${mark}</span> ${msg}</div>`;
+      });
+    }
+    html+='</div>';
+  });
+
+  if(typeof learningTips==='function'){
+    const tips=learningTips(result);
+    if(tips) html+=`<div class="tipBox"><b>📚 알면 좋은 내용</b><br>${tips}</div>`;
+  }
+
+  if(finalData.final>=95){
+    state.successTime=Date.now();
+    const sec=Math.round((state.successTime-state.startTime)/1000);
+    html+=`<div class="feedback"><span class="good">👑 마스터!</span> ${sec}초 만에 95점 이상을 달성했습니다. 새 랜덤 미션에 도전해도 됩니다.</div>`;
+    alert(`👑 마스터! ${finalData.final}점`);
+    if(state.tries>=state.maxTries){stopMissionTimer();el('feedbackBtn').disabled=true};
+  }else if(finalData.final>=90){
+    state.successTime=Date.now();
+    const sec=Math.round((state.successTime-state.startTime)/1000);
+    html+=`<div class="feedback"><span class="good">🔥 마스터가 코앞!</span> ${sec}초 만에 90점 이상을 달성했습니다. 마스터 또는 새 랜덤 미션에 도전할 수 있습니다.</div>`;
+    alert(`🔥 마스터가 코앞! ${finalData.final}점`);
+    if(state.tries>=state.maxTries){stopMissionTimer();el('feedbackBtn').disabled=true};
+  }else if(finalData.final>=80){
+    state.successTime=Date.now();
+    const sec=Math.round((state.successTime-state.startTime)/1000);
+    html+=`<div class="feedback"><span class="good">🌱 마스터 유망주!</span> ${sec}초 만에 마스터 1단계 80점을 넘겼습니다. 더 높은 점수나 새 랜덤 미션에 도전할 수 있습니다.</div>`;
+    alert(`🌱 마스터 유망주! ${finalData.final}점`);
+    if(state.tries>=state.maxTries){stopMissionTimer();el('feedbackBtn').disabled=true};
+  }else if(state.tries>=state.maxTries){
+    html+=`<div class="feedback"><span class="bad">미션 실패</span> 도전 기회를 모두 사용했습니다. 어떤 요소가 목표와 충돌했는지 확인해 보세요.</div>`;stopMissionTimer();if(el('feedbackBtn'))el('feedbackBtn').disabled=true;
+  }else{
+    html+=`<div class="feedback"><span class="caution">다시 도전!</span> 마스터 1단계 목표는 80점 이상입니다. 디자인뿐 아니라 전문가 설명도 보완해 보세요. 남은 기회 안에 전문가 회의를 다시 해 보세요.</div>`;
+  }
+
+  el('description').classList.remove('empty');
+  el('description').innerHTML=html;
+}
+function compactSelectedText(){const imgs=state.targetImages.map(v=>labels.targetImages[v]).join(', '),bodies=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');return`<b>표현 이미지</b> ${imgs}<br><b>키 목표</b> ${labels.heightGoal[state.heightGoal]}<br><b>체형 목표</b> ${bodies}<br><br><b>선</b> 상의 ${labels.line[state.topLine]}, 하의 ${labels.line[state.bottomLine]}<br><b>색채</b> 상의 ${labels.hue[state.topHue]}, 하의 ${labels.hue[state.bottomHue]}<br><b>재질</b> 상의 ${labels.material[state.topMaterial]}, 하의 ${labels.material[state.bottomMaterial]}<br><b>무늬</b> 상의 ${labels.pattern[state.topPattern]}(${labels.size[state.topPatternSize]}), 하의 ${labels.pattern[state.bottomPattern]}(${labels.size[state.bottomPatternSize]})`}
+function memberText(){return state.members.map(m=>`${m.name}(${m.role})`).join('<br>')}
+async function savePng(){if(!state.missionCreated){alert('먼저 미션을 생성해 주세요.');return}const missingReasons=validateReasons();if(missingReasons.length){alert('전문가 선택 이유를 모두 작성해 주세요: '+missingReasons.join(', '));return}const result=window.latestFeedback||feedback();const finalData=finalMissionScore(result);const cap=el('capturePage');const svgNode=el('avatar').cloneNode(true);svgNode.setAttribute('width','330');svgNode.setAttribute('height','468');const success=finalData.final>=80?'성공':'도전 중',timeText=state.successTime?`${Math.round((state.successTime-state.startTime)/1000)}초`:'-';cap.innerHTML=`<div class="capture-title"><div><h2>🏆 선·색·재·무 마스터 챌린지</h2><p>${state.classNo}반 ${state.teamNo}조 </p></div><div class="capture-total">중간 점수<b>${finalData.final}</b>점</div></div><div class="capture-grid"><div><div class="capture-card capture-avatar-card" id="capAvatar"></div><div class="capture-card"><h3>디자인 점수</h3><div class="capture-score"><div>선<b>${result.scores.line}</b>/25</div><div>색채<b>${result.scores.color}</b>/25</div><div>재질<b>${result.scores.material}</b>/25</div><div>무늬<b>${result.scores.pattern}</b>/25</div></div><p>디자인 환산 ${finalData.design60}/60</p></div><div class="capture-card"><h3>서술형 점수</h3><p>선 ${finalData.written.line.score}/10 · 색채 ${finalData.written.color.score}/10 · 재질 ${finalData.written.material.score}/10 · 무늬 ${finalData.written.pattern.score}/10<br><b>서술형 총점 ${finalData.written.total}/40</b></p></div></div><div><div class="capture-card"><h3>모둠 정보</h3><p>${memberText()}</p></div><div class="capture-card"><h3>랜덤 미션 및 선택 요소</h3><p>${compactSelectedText()}</p></div><div class="capture-card"><h3>미션 결과</h3><p><b>${success}</b><br>도전 횟수 ${state.tries}/${state.maxTries}<br>성공 시간 ${timeText}</p></div><div class="capture-card"><h3>디자인 요소 점검</h3>${issueFeedbackForPng(result)}</div></div></div><div class="capture-two-col"><div class="capture-card"><h3>전문가 선택 이유</h3>${expertReasonHtml()}</div><div class="capture-card"><h3>마스터 확인</h3><p>각 전문가의 설명을 듣고 최종 디자인을 조정했습니다.</p><p>선택 이유가 목표와 연결되는지 확인했습니다.</p></div></div>`;cap.querySelector('#capAvatar').appendChild(svgNode);await new Promise(r=>setTimeout(r,120));const canvas=await html2canvas(cap,{backgroundColor:'#ffffff',scale:1.55,useCORS:true});const link=document.createElement('a');const safeName=(`${state.teamNo}조`).replace(/[\\/:*?"<>|]/g,'_');link.download=`${state.classNo}반_${state.teamNo}조_${safeName}_모둠미션.png`;link.href=canvas.toDataURL('image/png');link.click()}
+
+// ✅ Apps Script 웹앱 URL을 여기에 붙여넣으세요.
+// 예) 
+
+function teamGrade(score){
+  if(score>=95) return '👑 마스터';
+  if(score>=90) return '🔥 마스터가 코앞';
+  if(score>=80) return '🌱 마스터 유망주';
+  return '💪 한 번 더 도전';
+}
+
+function getTeamSubmissionData(){
+  const result=window.latestFeedback||feedback();
+  const bodies=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  const image=state.targetImages.map(v=>labels.targetImages[v]).join(', ');
+  const sec=state.successTime ? Math.round((state.successTime-state.startTime)/1000) : '';
+
+  return {
+    type:'teamSubmit',
+    submittedAt:new Date().toLocaleString('ko-KR'),
+    classNo:state.classNo,
+    teamNo:state.teamNo,
+    teamName:state.teamName,
+    members:state.members.map(m=>`${m.name}(${m.role})`).join(' / '),
+
+    targetImage:image,
+    heightGoal:labels.heightGoal[state.heightGoal]||'',
+    bodyGoals:bodies,
+
+    topLine:labels.line[state.topLine]||'',
+    bottomLine:labels.line[state.bottomLine]||'',
+    topColor:labels.hue[state.topHue]||state.topHue,
+    bottomColor:labels.hue[state.bottomHue]||state.bottomHue,
+    topLightness:state.topLightness,
+    bottomLightness:state.bottomLightness,
+    topChroma:state.topChroma,
+    bottomChroma:state.bottomChroma,
+    topMaterial:labels.material[state.topMaterial]||'',
+    bottomMaterial:labels.material[state.bottomMaterial]||'',
+    topPattern:labels.pattern[state.topPattern]||'',
+    bottomPattern:labels.pattern[state.bottomPattern]||'',
+    topPatternSize:labels.size[state.topPatternSize]||'',
+    bottomPatternSize:labels.size[state.bottomPatternSize]||'',
+
+    lineScore:result.scores.line,
+    colorScore:result.scores.color,
+    materialScore:result.scores.material,
+    patternScore:result.scores.pattern,
+    designRawScore:result.total,
+    designConvertedScore:finalMissionScore(result).design60,
+    writtenLineScore:finalMissionScore(result).written.line.score,
+    writtenColorScore:finalMissionScore(result).written.color.score,
+    writtenMaterialScore:finalMissionScore(result).written.material.score,
+    writtenPatternScore:finalMissionScore(result).written.pattern.score,
+    writtenTotalScore:finalMissionScore(result).written.total,
+    totalScore:finalMissionScore(result).final,
+    grade:teamGrade(finalMissionScore(result).final),
+    tries:state.tries,
+    successTimeSec:sec,
+
+    reasonLine:(el('reasonLine')?.value||'').trim(),
+    reasonColor:(el('reasonColor')?.value||'').trim(),
+    reasonMaterial:(el('reasonMaterial')?.value||'').trim(),
+    reasonPattern:(el('reasonPattern')?.value||'').trim()
+  };
+}
+
+function submitTeamResult(silent=false){
+  if(state.submitted){
+    if(!silent) alert('이미 결과 제출을 완료했습니다. 같은 미션은 한 번만 제출할 수 있습니다.');
+    return;
+  }
+  if(!state.missionCreated){
+    if(!silent) alert('먼저 랜덤 미션을 생성해 주세요.');
+    return;
+  }
+  if(state.tries===0){
+    // 자동 제출 상황에서는 현재 상태로 먼저 도전 처리
+    if(silent) showFeedback(true);
+    else {alert('먼저 도전하기를 눌러 점수를 확인해 주세요.'); return;}
+  }
+  if(!WEB_APP_URL){
+    if(!silent) alert('HTML 코드에서 WEB_APP_URL에 Apps Script 웹앱 URL을 먼저 넣어 주세요.');
+    return;
+  }
+
+  let data;
+  try{
+    data=getTeamSubmissionData();
+  }catch(err){
+    console.error(err);
+    if(!silent) alert('제출 데이터 생성 중 오류가 발생했습니다: '+err.message);
+    return;
+  }
+
+  try{
+    const encoded=encodeURIComponent(JSON.stringify(data));
+    const submitUrl=WEB_APP_URL+'?payload='+encoded+'&t='+Date.now();
+
+    let frame=document.getElementById('teamSubmitFrame');
+    if(!frame){
+      frame=document.createElement('iframe');
+      frame.id='teamSubmitFrame';
+      frame.style.display='none';
+      document.body.appendChild(frame);
+    }
+
+    frame.src=submitUrl;
+    state.submitted=true;
+
+    if(!silent){
+      alert(`결과 제출 요청 완료!\n${data.grade} / ${data.totalScore}점\n스프레드시트를 새로고침해서 확인해 주세요.`);
+    }else{
+      console.log('auto submitted', data);
+    }
+
+  }catch(err){
+    console.error(err);
+    if(!silent) alert('제출 중 오류가 발생했습니다: '+err.message);
+  }
+
+}
+
+function escHtml(s){
+  return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function colorFromName(name){
+  const map={흰색:'#ffffff',빨강:'#ff6b6b',분홍:'#ff8fab',노랑:'#ffd43b',초록:'#69db7c',파랑:'#74c0fc',남색:'#364fc7',검정:'#343a40'};
+  return map[name]||'#ffffff';
+}
+function patternSvg(kind,size,color){
+  if(!kind||kind==='없음') return '';
+  const scale=size==='크게'?1.7:1;
+  const c=color||'#28315f';
+  if(kind==='도트') return `<g opacity=".65" fill="${c}"><circle cx="95" cy="190" r="${3*scale}"/><circle cx="125" cy="215" r="${3*scale}"/><circle cx="160" cy="190" r="${3*scale}"/><circle cx="205" cy="215" r="${3*scale}"/><circle cx="245" cy="190" r="${3*scale}"/></g>`;
+  if(kind==='체크') return `<g opacity=".35" fill="${c}"><rect x="90" y="170" width="${12*scale}" height="${12*scale}"/><rect x="140" y="205" width="${12*scale}" height="${12*scale}"/><rect x="205" y="170" width="${12*scale}" height="${12*scale}"/><rect x="240" y="240" width="${12*scale}" height="${12*scale}"/></g>`;
+  if(kind==='하트') return `<g opacity=".65" fill="${c}"><text x="100" y="205" font-size="${16*scale}">♥</text><text x="205" y="230" font-size="${16*scale}">♥</text></g>`;
+  if(kind==='꽃무늬') return `<g opacity=".65" fill="${c}"><text x="100" y="205" font-size="${16*scale}">✿</text><text x="205" y="230" font-size="${16*scale}">✿</text></g>`;
+  return '';
+}
+function lineSvg(kind,part){
+  const y1=part==='top'?150:255, y2=part==='top'?255:370;
+  const x1=part==='top'?130:145, x2=part==='top'?230:215;
+  if(kind==='세로선') return `<g stroke="#28315f" stroke-width="2" opacity=".85"><line x1="155" y1="${y1+5}" x2="155" y2="${y2-5}"/><line x1="180" y1="${y1+5}" x2="180" y2="${y2-5}"/><line x1="205" y1="${y1+5}" x2="205" y2="${y2-5}"/></g>`;
+  if(kind==='가로선') return `<g stroke="#28315f" stroke-width="2" opacity=".85"><line x1="${x1}" y1="${y1+25}" x2="${x2}" y2="${y1+25}"/><line x1="${x1}" y1="${y1+55}" x2="${x2}" y2="${y1+55}"/><line x1="${x1}" y1="${y1+85}" x2="${x2}" y2="${y1+85}"/></g>`;
+  if(kind==='사선') return `<g stroke="#28315f" stroke-width="2" opacity=".85"><line x1="${x1}" y1="${y1+10}" x2="${x2}" y2="${y2-10}"/><line x1="${x1+30}" y1="${y1+10}" x2="${x2+10}" y2="${y2-20}"/></g>`;
+  if(kind==='곡선') return `<g stroke="#28315f" stroke-width="2" fill="none" opacity=".85"><path d="M${x1} ${y1+35} Q180 ${y1+65} ${x2} ${y1+35}"/><path d="M${x1} ${y1+75} Q180 ${y1+105} ${x2} ${y1+75}"/></g>`;
+  return '';
+}
+function makeMiniAvatar(r){
+  const top=colorFromName(r.topColor);
+  const bottom=colorFromName(r.bottomColor);
+  const topPat=patternSvg(r.topPattern,r.topPatternSize,'#28315f');
+  const bottomPat=patternSvg(r.bottomPattern,r.bottomPatternSize,'#28315f');
+  return `<svg class="mini-avatar" viewBox="0 0 360 510" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="510" fill="#fff8e8"/>
+    <circle cx="55" cy="65" r="22" fill="#ffd6c9" opacity=".7"/>
+    <circle cx="300" cy="83" r="18" fill="#b8f2e6" opacity=".7"/>
+    <text x="180" y="32" text-anchor="middle" font-size="16" font-weight="900" fill="#28315f">${escHtml(r.classNo)}반 ${escHtml(r.teamNo)}조</text>
+    <text x="180" y="486" text-anchor="middle" font-size="15" font-weight="900" fill="#ff5c8a">${escHtml(r.grade||'')}</text>
+    <rect x="158" y="370" width="14" height="86" rx="7" fill="#f4c6a3"/>
+    <rect x="188" y="370" width="14" height="86" rx="7" fill="#f4c6a3"/>
+    <ellipse cx="165" cy="464" rx="16" ry="7" fill="#47415c"/>
+    <ellipse cx="195" cy="464" rx="16" ry="7" fill="#47415c"/>
+    <rect x="108" y="181" width="14" height="112" rx="7" fill="#f4c6a3"/>
+    <rect x="238" y="181" width="14" height="112" rx="7" fill="#f4c6a3"/>
+    <rect x="172" y="121" width="16" height="25" fill="#f4c6a3"/>
+    <ellipse cx="180" cy="94" rx="38" ry="42" fill="#f4c6a3"/>
+    <path d="M142 91 Q149 43 180 42 Q211 43 218 91 Q207 70 180 70 Q153 70 142 91Z" fill="#4a3328"/>
+    <circle cx="168" cy="95" r="2.6" fill="#28315f"/><circle cx="192" cy="95" r="2.6" fill="#28315f"/>
+    <path d="M172 110 Q180 116 188 110" stroke="#8a4b59" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M145 145 L215 145 L230 255 L130 255 Z" fill="${top}"/>
+    <path d="M145 145 L118 178 L134 202 L154 168 Z" fill="${top}"/>
+    <path d="M215 145 L242 178 L226 202 L206 168 Z" fill="${top}"/>
+    <path d="M130 255 L180 255 L174 372 L148 372 Z" fill="${bottom}"/>
+    <path d="M180 255 L230 255 L212 372 L186 372 Z" fill="${bottom}"/>
+    ${topPat}
+    ${bottomPat ? bottomPat.replaceAll('190','285').replaceAll('215','330').replaceAll('205','330').replaceAll('230','350').replaceAll('170','270').replaceAll('240','335') : ''}
+    ${lineSvg(r.topLine,'top')}
+    ${lineSvg(r.bottomLine,'bottom')}
+  </svg>`;
+}
+function showBoardDetail(index){
+  const rows=window.currentBoardRows||[];
+  const r=rows[index];
+  if(!r) return;
+  const box=el('boardDetail');
+  box.innerHTML=`<div class="board-detail">
+    <div class="detail-grid">
+      <div>${makeMiniAvatar(r)}</div>
+      <div>
+        <div class="detail-card"><h3>${escHtml(r.classNo)}반 ${escHtml(r.teamNo)}조 ${escHtml(r.teamName||'')}</h3>
+          <p><b>${escHtml(r.grade||'')}</b> · 최종 ${escHtml(r.totalScore)}점<br>
+          디자인 ${escHtml(r.designConvertedScore||'')}/60 · 서술형 ${escHtml(r.writtenTotalScore||'')}/40</p>
+        </div>
+        <div class="detail-card"><h3>미션</h3>
+          <p>표현 이미지: ${escHtml(r.targetImage)}<br>키 목표: ${escHtml(r.heightGoal)}<br>체형 목표: ${escHtml(r.bodyGoals)}</p>
+        </div>
+        <div class="detail-card"><h3>선택 요소</h3>
+          <p>선: 상의 ${escHtml(r.topLine)}, 하의 ${escHtml(r.bottomLine)}<br>
+          색채: 상의 ${escHtml(r.topColor)}, 하의 ${escHtml(r.bottomColor)}<br>
+          재질: 상의 ${escHtml(r.topMaterial)}, 하의 ${escHtml(r.bottomMaterial)}<br>
+          무늬: 상의 ${escHtml(r.topPattern)}(${escHtml(r.topPatternSize)}), 하의 ${escHtml(r.bottomPattern)}(${escHtml(r.bottomPatternSize)})</p>
+        </div>
+        <div class="detail-card"><h3>전문가 선택 이유</h3>
+          <p><b>선:</b> ${escHtml(r.reasonLine)}<br>
+          <b>색채:</b> ${escHtml(r.reasonColor)}<br>
+          <b>재질:</b> ${escHtml(r.reasonMaterial)}<br>
+          <b>무늬:</b> ${escHtml(r.reasonPattern)}</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBoardRows(rows){
+  if(!rows||!rows.length){
+    window.currentBoardRows=[];
+    return '<div class="notice">아직 제출된 결과가 없습니다.</div><div id="boardDetail"></div>';
+  }
+  rows.sort((a,b)=>(Number(b.totalScore)||0)-(Number(a.totalScore)||0));
+  window.currentBoardRows=rows;
+  const tr=rows.map((r,i)=>{
+    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
+    return `<tr>
+      <td><span class="rank-badge">${medal}</span></td>
+      <td>${escHtml(r.classNo||'')}반 ${escHtml(r.teamNo||'')}조</td>
+      
+      <td><b>${escHtml(r.totalScore||'')}</b>점</td>
+      <td><span class="grade-badge">${escHtml(r.grade||'')}</span></td>
+      <td>${escHtml(r.targetImage||'')}</td>
+      <td>${escHtml(r.tries||'')}/3</td>
+      <td><button class="view-btn" onclick="showBoardDetail(${i})">결과 보기</button></td>
+    </tr>`;
+  }).join('');
+  return `<table class="board-table">
+    <thead><tr><th>순위</th><th>조</th><th>점수</th><th>결과</th><th>이미지</th><th>도전</th><th>보기</th></tr></thead>
+    <tbody>${tr}</tbody>
+  </table><div id="boardDetail"></div>`;
+}
+
+async function loadBoard(){
+  if(!WEB_APP_URL){
+    el('boardContent').innerHTML='<div class="notice">HTML 코드에서 WEB_APP_URL에 Apps Script 웹앱 URL을 먼저 넣어 주세요.</div>';
+    return;
+  }
+  el('boardContent').innerHTML='<div class="notice">결과를 불러오는 중...</div>';
+  try{
+    const res=await fetch(WEB_APP_URL+'?mode=board&t='+Date.now());
+    const data=await res.json();
+    el('boardContent').innerHTML=renderBoardRows(data.rows||[]);
+  }catch(err){
+    console.error(err);
+    el('boardContent').innerHTML='<div class="notice">공유 보드를 불러오지 못했습니다. Apps Script 배포 권한과 URL을 확인해 주세요.</div>';
+  }
+}
+
+function openBoard(){
+  el('boardModal').style.display='flex';
+  loadBoard();
+}
+function closeBoard(){
+  el('boardModal').style.display='none';
+}
+
+
+
+
+function escapeHtmlForResult(s){
+  return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function buildFinalResultHTML(result, finalData, grade){
+  const imgs=state.targetImages.map(v=>labels.targetImages[v]).join(', ');
+  const bodies=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  const members=state.members.map(m=>`${m.role}: ${m.name||'미입력'}`).join(' / ');
+  const avatarClone=el('avatar').cloneNode(true);
+  avatarClone.setAttribute('width','300');
+  avatarClone.setAttribute('height','425');
+
+  const resultBox=document.createElement('div');
+  resultBox.id='finalResultCapture';
+  resultBox.style.cssText='width:920px;background:#fffdf8;color:#28315f;padding:28px;font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;border-radius:24px;';
+  resultBox.innerHTML=`
+    <div style="display:flex;justify-content:space-between;gap:18px;align-items:flex-start;border-bottom:4px solid #ffd1dc;padding-bottom:14px;margin-bottom:16px;">
+      <div>
+        <div style="display:inline-block;background:#fff0f6;border:2px solid #ff8fab;border-radius:999px;padding:6px 12px;color:#ff5c8a;font-weight:900;">나로 행복해지는 가정수업</div>
+        <h1 style="margin:10px 0 4px;font-size:28px;">선·색·재·무 마스터 챌린지 결과</h1>
+        <p style="margin:0;font-size:15px;">${escapeHtmlForResult(state.classNo)}반 ${escapeHtmlForResult(state.teamNo)}조</p>
+      </div>
+      <div style="min-width:210px;text-align:center;background:linear-gradient(135deg,#ff8fab,#ff5c8a);color:#fff;border-radius:24px;padding:14px 18px;font-weight:900;">
+        <div style="font-size:15px;">최종 점수</div>
+        <div style="font-size:52px;line-height:1;">${finalData.final}점</div>
+        <div style="font-size:20px;">${escapeHtmlForResult(grade)}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start;">
+      <div id="avatarSlot" style="border:3px solid #ffd1dc;background:#fff;border-radius:22px;padding:10px;display:flex;justify-content:center;"></div>
+      <div>
+        <div style="border:2px solid #ffd1dc;border-radius:18px;padding:12px;margin-bottom:10px;background:#fff;">
+          <h2 style="font-size:18px;margin:0 0 8px;">🎯 미션</h2>
+          <p style="margin:4px 0;line-height:1.55;"><b>표현 이미지</b> ${escapeHtmlForResult(imgs)}<br>
+          <b>키 목표</b> ${escapeHtmlForResult(labels.heightGoal[state.heightGoal]||'')}<br>
+          <b>체형 목표</b> ${escapeHtmlForResult(bodies)}</p>
+        </div>
+        <div style="border:2px solid #ffd1dc;border-radius:18px;padding:12px;margin-bottom:10px;background:#fff;">
+          <h2 style="font-size:18px;margin:0 0 8px;">📊 점수</h2>
+          <p style="margin:4px 0;line-height:1.55;">
+          디자인 환산 ${finalData.design60}/60 · 서술형 ${finalData.written.total}/40<br>
+          선 설명 ${finalData.written.line.score}/10 · 색채 설명 ${finalData.written.color.score}/10 · 재질 설명 ${finalData.written.material.score}/10 · 무늬 설명 ${finalData.written.pattern.score}/10</p>
+        </div>
+        <div style="border:2px solid #ffd1dc;border-radius:18px;padding:12px;background:#fff;">
+          <h2 style="font-size:18px;margin:0 0 8px;">👥 조원</h2>
+          <p style="margin:4px 0;line-height:1.55;">${escapeHtmlForResult(members)}</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;border:3px solid #a9def9;border-radius:20px;background:#eefaff;padding:14px;">
+      <h2 style="font-size:18px;margin:0 0 8px;">✍️ 전문가 선택 이유</h2>
+      <p style="margin:4px 0;line-height:1.65;"><b>선 전문가</b> ${escapeHtmlForResult(el('reasonLine').value.trim())}</p>
+      <p style="margin:4px 0;line-height:1.65;"><b>색채 전문가</b> ${escapeHtmlForResult(el('reasonColor').value.trim())}</p>
+      <p style="margin:4px 0;line-height:1.65;"><b>재질 전문가</b> ${escapeHtmlForResult(el('reasonMaterial').value.trim())}</p>
+      <p style="margin:4px 0;line-height:1.65;"><b>무늬 전문가</b> ${escapeHtmlForResult(el('reasonPattern').value.trim())}</p>
+    </div>
+  `;
+  resultBox.querySelector('#avatarSlot').appendChild(avatarClone);
+  document.body.appendChild(resultBox);
+  resultBox.style.position='absolute';
+  resultBox.style.left='-99999px';
+  resultBox.style.top='0';
+  return resultBox;
+}
+
+async function captureFinalResultDataUrl(result, finalData, grade){
+  const box=buildFinalResultHTML(result, finalData, grade);
+  await new Promise(r=>setTimeout(r,150));
+  const canvas=await html2canvas(box,{backgroundColor:'#fffdf8',scale:1,useCORS:true});
+  const dataUrl=canvas.toDataURL('image/png');
+  box.remove();
+  return dataUrl;
+}
+
+function getFinalSubmitPayload(result, finalData, grade, imageDataUrl){
+  const imgs=state.targetImages.map(v=>labels.targetImages[v]).join(', ');
+  const bodies=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  return {
+    type:'finalSubmitWithImage',
+    submittedAt:new Date().toLocaleString('ko-KR'),
+    classNo:state.classNo,
+    teamNo:state.teamNo,
+    members:state.members.map(m=>`${m.role}: ${m.name||''}`).join(' / '),
+
+    targetImage:imgs,
+    heightGoal:labels.heightGoal[state.heightGoal]||'',
+    bodyGoals:bodies,
+
+    lineScore:result.scores.line,
+    colorScore:result.scores.color,
+    materialScore:result.scores.material,
+    patternScore:result.scores.pattern,
+    designRawScore:result.total,
+    designConvertedScore:finalData.design60,
+    writtenLineScore:finalData.written.line.score,
+    writtenColorScore:finalData.written.color.score,
+    writtenMaterialScore:finalData.written.material.score,
+    writtenPatternScore:finalData.written.pattern.score,
+    writtenTotalScore:finalData.written.total,
+    totalScore:finalData.final,
+    grade:grade,
+    tries:state.tries,
+    successTimeSec:state.successTime ? Math.round((state.successTime-state.startTime)/1000) : '',
+
+    topLine:labels.line[state.topLine]||'',
+    bottomLine:labels.line[state.bottomLine]||'',
+    topColor:labels.hue[state.topHue]||state.topHue,
+    bottomColor:labels.hue[state.bottomHue]||state.bottomHue,
+    topLightness:state.topLightness,
+    bottomLightness:state.bottomLightness,
+    topChroma:state.topChroma,
+    bottomChroma:state.bottomChroma,
+    topMaterial:labels.material[state.topMaterial]||'',
+    bottomMaterial:labels.material[state.bottomMaterial]||'',
+    topPattern:labels.pattern[state.topPattern]||'',
+    bottomPattern:labels.pattern[state.bottomPattern]||'',
+    topPatternSize:labels.size[state.topPatternSize]||'',
+    bottomPatternSize:labels.size[state.bottomPatternSize]||'',
+
+    reasonLine:el('reasonLine').value.trim(),
+    reasonColor:el('reasonColor').value.trim(),
+    reasonMaterial:el('reasonMaterial').value.trim(),
+    reasonPattern:el('reasonPattern').value.trim(),
+
+    imageDataUrl:imageDataUrl
+  };
+}
+
+function sendFinalPayloadToDrive(payload){
+  return new Promise((resolve,reject)=>{
+    try{
+      if(typeof WEB_APP_URL==='undefined' || !WEB_APP_URL || !WEB_APP_URL.includes('/exec')){
+        reject(new Error('WEB_APP_URL이 비어 있거나 /exec URL이 아닙니다.'));
+        return;
+      }
+
+      let frame=document.getElementById('finalSubmitFrame');
+      if(!frame){
+        frame=document.createElement('iframe');
+        frame.name='finalSubmitFrame';
+        frame.id='finalSubmitFrame';
+        frame.style.display='none';
+        document.body.appendChild(frame);
+      }
+
+      const form=document.createElement('form');
+      form.method='POST';
+      form.action=WEB_APP_URL;
+      form.target='finalSubmitFrame';
+      form.style.display='none';
+      form.enctype='application/x-www-form-urlencoded';
+
+      const input=document.createElement('textarea');
+      input.name='payload';
+      input.value=JSON.stringify(payload);
+      form.appendChild(input);
+
+      document.body.appendChild(form);
+      form.submit();
+
+      setTimeout(()=>{
+        form.remove();
+        resolve({ok:true, submitted:true});
+      },1800);
+    }catch(err){
+      reject(err);
+    }
+  });
+}
+
+
+function validateReasons(){
+  const missing=[];
+  const items=[
+    ['reasonLine','선 전문가 선택 이유'],
+    ['reasonColor','색채 전문가 선택 이유'],
+    ['reasonMaterial','재질 전문가 선택 이유'],
+    ['reasonPattern','무늬 전문가 선택 이유']
+  ];
+  items.forEach(([id,label])=>{
+    const node=el(id);
+    if(!node || !node.value || !node.value.trim()){
+      missing.push(label);
+    }
+  });
+  return missing;
+}
+
+async function finalSubmitDrive(){
+  console.log('final submit clicked');
+
+  const btn=el('finalSubmitBtn');
+
+  // 클릭 확인이 바로 보이도록 먼저 상태 표시
+  if(btn){btn.disabled=true;btn.textContent='제출 준비 중...';}
+
+  try{
+    if(state.finalSubmitted){
+      alert('이미 최종 제출했습니다.');
+      if(btn){btn.disabled=true;btn.textContent='최종 제출 완료';}
+      return;
+    }
+    if(!state.missionCreated){
+      alert('먼저 랜덤 미션을 생성해 주세요.');
+      if(btn){btn.disabled=false;btn.textContent='✅ 최종 제출';}
+      return;
+    }
+
+    const missing=(typeof validateReasons==='function') ? validateReasons() : [];
+    if(missing.length){
+      alert('전문가 선택 이유를 모두 작성해 주세요: '+missing.join(', '));
+      if(btn){btn.disabled=false;btn.textContent='✅ 최종 제출';}
+      return;
+    }
+
+    if(!WEB_APP_URL || !WEB_APP_URL.includes('/exec')){
+      alert('Apps Script 웹앱 URL이 HTML에 제대로 들어가지 않았습니다. /exec로 끝나는 URL을 넣어 주세요.');
+      if(btn){btn.disabled=false;btn.textContent='✅ 최종 제출';}
+      return;
+    }
+
+    // 도전하기를 안 눌렀어도 최종 제출 시 현재 상태로 자동 채점
+    let result;
+    if(window.latestFeedback){
+      result=window.latestFeedback;
+    }else{
+      result=feedback();
+      window.latestFeedback=result;
+    }
+
+    const finalData=finalMissionScore(result);
+    const grade=teamGrade(finalData.final);
+
+    if(btn){btn.textContent='결과 화면 저장 중...';}
+    const imageDataUrl=await captureFinalResultDataUrl(result,finalData,grade);
+
+    if(btn){btn.textContent='스프레드시트 전송 중...';}
+    const payload=getFinalSubmitPayload(result,finalData,grade,imageDataUrl);
+    await sendFinalPayloadToDrive(payload);
+
+    state.finalSubmitted=true;
+    stopMissionTimer();
+    if(el('feedbackBtn')) el('feedbackBtn').disabled=true;
+    if(btn){btn.disabled=true;btn.textContent='최종 제출 완료';}
+
+    el('description').innerHTML=`<div class="midScoreHero">
+      <div class="midLabel">✅ 최종 제출 완료</div>
+      <div class="midScore">${finalData.final}점</div>
+      <div class="midGrade">${grade}</div>
+    </div>
+    <div class="feedback"><b>저장 완료</b><br>결과 화면 저장 요청을 보냈습니다. 스프레드시트를 새로고침해서 기록을 확인하세요.</div>` + el('description').innerHTML;
+
+    alert('✅ 최종 제출 요청 완료! 스프레드시트를 새로고침해서 기록을 확인해 주세요.');
+  }catch(err){
+    console.error(err);
+    alert('최종 제출 중 오류가 발생했습니다: '+(err && err.message ? err.message : err));
+    if(btn && !state.finalSubmitted){btn.disabled=false;btn.textContent='✅ 최종 제출';}
+  }
+}
+
+
+
+
+document.querySelectorAll('.chips').forEach(box=>{const key=box.dataset.key;box.addEventListener('click',e=>{const btn=e.target.closest('.chip');if(!btn)return;box.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');state[key]=btn.dataset.v;render()})});
+['classNo','teamNo'].forEach(id=>el(id).addEventListener(id==='teamName'?'input':'change',render));
+['topLineWidth','bottomLineWidth','topLightness','bottomLightness','topChroma','bottomChroma'].forEach(id=>el(id).addEventListener('input',e=>{state[id]=Number(e.target.value);render()}));
+el('missionBtn').addEventListener('click',randomMission);el('feedbackBtn').addEventListener('click',showFeedback);
+
+
+
+
+
+
+if(el('finalSubmitBtn')) el('finalSubmitBtn').addEventListener('click',finalSubmitDrive);
+if(el('finalSubmitBtn')) el('finalSubmitBtn').addEventListener('click',()=>{ if(typeof finalSubmitDrive==='function') finalSubmitDrive(); else if(typeof finalSubmitStable==='function') finalSubmitStable(); else alert('최종 제출 함수가 연결되지 않았습니다.'); });
+initOptions();render();
+
+
+/* ===== 최종 제출: 결과 카드만 PNG 저장 ===== */
+function safeFileText(s){
+  return String(s||'').replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
+}
+
+function htmlEscape(s){
+  return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function getReasonValue(id){
+  const node=el(id);
+  return node ? node.value.trim() : '';
+}
+
+function validateReasons(){
+  const missing=[];
+  [
+    ['reasonLine','선 전문가 선택 이유'],
+    ['reasonColor','색채 전문가 선택 이유'],
+    ['reasonMaterial','재질 전문가 선택 이유'],
+    ['reasonPattern','무늬 전문가 선택 이유']
+  ].forEach(([id,label])=>{
+    if(!getReasonValue(id)) missing.push(label);
+  });
+  return missing;
+}
+
+function makeResultCard(result, finalData, grade){
+  const card=document.createElement('div');
+  card.className='resultCaptureCard';
+  card.id='resultCaptureCard';
+
+  const avatarClone=el('avatar').cloneNode(true);
+  avatarClone.setAttribute('width','330');
+  avatarClone.setAttribute('height','468');
+  avatarClone.style.width='330px';
+  avatarClone.style.height='auto';
+
+  const imageText=state.targetImages.map(v=>labels.targetImages[v]).join(', ');
+  const bodyText=state.bodyGoals.map(v=>labels.bodyGoals[v]).join(', ');
+  const memberText=state.members.map(m=>`${m.role}: ${m.name||'미입력'}`).join(' / ');
+
+  card.innerHTML=`
+    <div class="resultHeader">
+      <div>
+        <span class="resultBadge">하경쌤과 함께하는 나로 행복해지는 가정수업</span>
+        <h1>선·색·재·무 마스터 챌린지 결과</h1>
+        <p style="margin:0;font-size:18px;font-weight:900;">${htmlEscape(state.classNo)}반 ${htmlEscape(state.teamNo)}조</p>
+      </div>
+      <div class="resultScoreBox">
+        <div class="small">최종 점수</div>
+        <div class="score">${finalData.final}점</div>
+        <div class="grade">${htmlEscape(grade)}</div>
+      </div>
+    </div>
+
+    <div class="resultGrid">
+      <div class="resultAvatarBox" id="resultAvatarSlot"></div>
+      <div>
+        <div class="resultInfoCard">
+          <h2>🎯 오늘의 미션</h2>
+          <p><b>표현 이미지</b> ${htmlEscape(imageText)}</p>
+          <p><b>키 목표</b> ${htmlEscape(labels.heightGoal[state.heightGoal]||'')}</p>
+          <p><b>체형 목표</b> ${htmlEscape(bodyText)}</p>
+        </div>
+        <div class="resultInfoCard">
+          <h2>📊 점수</h2>
+          <p><b>디자인 환산</b> ${finalData.design60}/60 · <b>서술형</b> ${finalData.written.total}/40</p>
+          <p>선 ${finalData.written.line.score}/10 · 색채 ${finalData.written.color.score}/10 · 재질 ${finalData.written.material.score}/10 · 무늬 ${finalData.written.pattern.score}/10</p>
+        </div>
+        <div class="resultInfoCard">
+          <h2>👥 조원</h2>
+          <p>${htmlEscape(memberText)}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resultReason">
+      <h2>✍️ 전문가 선택 이유</h2>
+      <p><b>선 전문가</b> ${htmlEscape(getReasonValue('reasonLine'))}</p>
+      <p><b>색채 전문가</b> ${htmlEscape(getReasonValue('reasonColor'))}</p>
+      <p><b>재질 전문가</b> ${htmlEscape(getReasonValue('reasonMaterial'))}</p>
+      <p><b>무늬 전문가</b> ${htmlEscape(getReasonValue('reasonPattern'))}</p>
+    </div>
+  `;
+
+  card.querySelector('#resultAvatarSlot').appendChild(avatarClone);
+  document.body.appendChild(card);
+  return card;
+}
+
+async function finalSubmitDrive(){
+  const btn=el('finalSubmitBtn');
+  try{
+    if(!state.missionCreated){
+      alert('먼저 랜덤 미션을 생성해 주세요.');
+      return;
+    }
+
+    if(state.tries===0){
+      showFeedback(true);
+    }
+
+    const missing=validateReasons();
+    if(missing.length){
+      alert('전문가 선택 이유를 먼저 작성해 주세요: ' + missing.join(', '));
+      return;
+    }
+
+    if(btn){
+      btn.disabled=true;
+      btn.textContent='PNG 저장 중...';
+    }
+
+    const result=window.latestFeedback || feedback();
+    const finalData=finalMissionScore(result);
+    const grade=teamGrade(finalData.final);
+
+    const card=makeResultCard(result, finalData, grade);
+    await new Promise(r=>setTimeout(r,300));
+
+    const canvas=await html2canvas(card,{
+      backgroundColor:'#fffdf8',
+      scale:1.4,
+      useCORS:true,
+      logging:false
+    });
+
+    const link=document.createElement('a');
+    link.download=`${safeFileText(state.classNo)}반_${safeFileText(state.teamNo)}조_최종결과.png`;
+    link.href=canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    card.remove();
+
+    state.finalSubmitted=true;
+    stopMissionTimer();
+    if(el('feedbackBtn')) el('feedbackBtn').disabled=true;
+    if(btn){
+      btn.disabled=true;
+      btn.textContent='PNG 저장 완료';
+    }
+
+    alert('PNG 저장 완료! 저장된 이미지를 보드에 올리면 됩니다.');
+  }catch(err){
+    console.error(err);
+    alert('PNG 저장 중 오류가 발생했습니다: ' + err.message);
+    const card=document.getElementById('resultCaptureCard');
+    if(card) card.remove();
+    if(btn){
+      btn.disabled=false;
+      btn.textContent='✅ 최종 제출 PNG 저장';
+    }
+  }
+}
+
+// 기존 꼬인 리스너 제거 후 다시 연결
+window.addEventListener('load',()=>{
+  const btn=el('finalSubmitBtn');
+  if(btn){
+    const clean=btn.cloneNode(true);
+    btn.parentNode.replaceChild(clean,btn);
+    clean.addEventListener('click',finalSubmitDrive);
+    clean.textContent='✅ 최종 제출 PNG 저장';
+  }
+});
+
+// 미션 생성 후 버튼 활성화 보장
+const __oldRandomMissionForCardPng = randomMission;
+randomMission=function(){
+  __oldRandomMissionForCardPng();
+  const btn=el('finalSubmitBtn');
+  if(btn && state.missionCreated && !state.finalSubmitted){
+    btn.disabled=false;
+    btn.textContent='✅ 최종 제출 PNG 저장';
+  }
+};
+
+</script>
+</body></html>
